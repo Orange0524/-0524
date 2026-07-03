@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雅思口语Part2 · 串题宝典 · 中英对照</title>
+    <style>
+        :root {
+            --bg: #f5f7fa;
+            --surface: #ffffff;
+            --text: #1e2a3a;
+            --border: #dbe4ed;
+            --primary: #4a8bf5;
+            --primary-hover: #3a78e0;
+            --card-bg: #fafcff;
+            --card-border: #4a8bf5;
+            --shadow: 0 2px 8px rgba(0,0,0,0.06);
+            --tag-bg: #e3edfd;
+            --reuse-bg: #f0f5fe;
+            --highlight: #fff3cd;
+            --sidebar-width: 260px;
+            --translation-bg: #f0f8ff;
+        }
+        [data-theme="dark"] {
+            --bg: #1a1e2a;
+            --surface: #242836;
+            --text: #e6edf6;
+            --border: #3a4055;
+            --primary: #6a9df5;
+            --primary-hover: #5a8de5;
+            --card-bg: #2c3142;
+            --card-border: #6a9df5;
+            --shadow: 0 2px 8px rgba(0,0,0,0.4);
+            --tag-bg: #3a4055;
+            --reuse-bg: #2f3547;
+            --highlight: #4a3a1a;
+            --translation-bg: #2a3545;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: background 0.2s, color 0.2s;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .app { display: flex; height: 100vh; }
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            padding: 16px 12px;
+            flex-shrink: 0;
+            transition: background 0.2s;
+        }
+        .sidebar h2 { font-size: 18px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .sidebar .search-box { width: 100%; padding: 8px 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg); color: var(--text); margin-bottom: 12px; }
+        .sidebar .filter-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+        .sidebar .filter-btn { padding: 4px 12px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; font-size: 12px; }
+        .sidebar .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .sidebar .story-item { margin-bottom: 6px; }
+        .sidebar .story-title { font-weight: 600; cursor: pointer; padding: 6px 10px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }
+        .sidebar .story-title:hover { background: var(--bg); }
+        .sidebar .story-title .badge { font-size: 11px; background: var(--tag-bg); padding: 0 8px; border-radius: 12px; }
+        .sidebar .topic-list { padding-left: 16px; display: none; }
+        .sidebar .topic-list.open { display: block; }
+        .sidebar .topic-link { display: block; padding: 4px 8px; font-size: 13px; color: var(--text); text-decoration: none; border-radius: 4px; cursor: pointer; }
+        .sidebar .topic-link:hover { background: var(--bg); }
+        .sidebar .topic-link .tag-label { font-size: 10px; background: var(--tag-bg); padding: 0 6px; border-radius: 10px; margin-left: 6px; }
+        .main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 28px 40px;
+            background: var(--bg);
+            transition: background 0.2s;
+        }
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+            background: var(--surface);
+            padding: 12px 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        .top-bar .left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .top-bar .right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .top-bar button, .top-bar .btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.15s;
+            white-space: nowrap;
+        }
+        .top-bar button:hover { background: var(--primary-hover); }
+        .top-bar .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        .top-bar .btn-outline:hover { background: var(--bg); }
+        .theme-toggle { font-size: 20px; cursor: pointer; background: none; border: none; color: var(--text); }
+        .trans-toggle { font-size: 14px; cursor: pointer; background: none; border: 1px solid var(--border); padding: 4px 12px; border-radius: 30px; color: var(--text); }
+        .trans-toggle.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .story-group {
+            margin-bottom: 40px;
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 20px 24px 28px;
+            box-shadow: var(--shadow);
+            scroll-margin-top: 20px;
+        }
+        .story-title-main {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+            border-left: 6px solid var(--primary);
+            padding-left: 16px;
+            margin-bottom: 20px;
+        }
+        .card {
+            background: var(--card-bg);
+            border-left: 5px solid var(--card-border);
+            border-radius: 12px;
+            padding: 16px 20px 18px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow);
+            transition: 0.15s;
+            position: relative;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .topic-name { font-size: 18px; font-weight: 700; }
+        .tag { font-size: 12px; font-weight: 600; color: var(--primary); background: var(--tag-bg); padding: 2px 14px; border-radius: 30px; }
+        .card-actions { display: flex; gap: 8px; align-items: center; }
+        .card-actions button { background: none; border: none; cursor: pointer; font-size: 18px; color: var(--text); opacity: 0.6; transition: 0.2s; }
+        .card-actions button:hover { opacity: 1; }
+        .card-actions .favorited { color: #f5a623; opacity: 1; }
+        .answer { font-size: 15px; line-height: 1.75; margin-top: 6px; }
+        .answer p { margin: 4px 0; }
+        .translation {
+            font-size: 15px;
+            line-height: 1.75;
+            margin-top: 10px;
+            padding: 10px 14px;
+            background: var(--translation-bg);
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+            display: none;
+        }
+        .translation.show { display: block; }
+        .translation .label { font-weight: 600; font-size: 13px; opacity: 0.7; margin-right: 8px; }
+        .reuse {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border);
+            font-size: 13px;
+        }
+        .reuse strong { background: var(--tag-bg); padding: 1px 10px; border-radius: 20px; margin-right: 6px; }
+        .reuse span { background: var(--reuse-bg); padding: 2px 8px; border-radius: 16px; margin: 0 3px 3px 0; display: inline-block; }
+        .highlight-phrase { background: var(--highlight); padding: 0 4px; border-radius: 4px; }
+        .scroll-top { position: fixed; bottom: 30px; right: 30px; background: var(--primary); color: #fff; border: none; border-radius: 50%; width: 48px; height: 48px; font-size: 24px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2); display: none; }
+        .scroll-top.show { display: block; }
+        @media (max-width: 768px) {
+            .sidebar { width: 100%; height: auto; max-height: 200px; border-right: none; border-bottom: 1px solid var(--border); }
+            .app { flex-direction: column; height: auto; }
+            .main { padding: 12px; }
+            .top-bar { flex-direction: column; align-items: stretch; }
+        }
+        @media print {
+            .sidebar, .top-bar, .card-actions, .scroll-top { display: none !important; }
+            .story-group { break-inside: avoid; }
+            .translation { display: block !important; }
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar" id="sidebar">
+        <h2>📚 串题宝典</h2>
+        <input type="text" class="search-box" id="searchBox" placeholder="搜索题目...">
+        <div class="filter-group" id="filterGroup">
+            <button class="filter-btn active" data-filter="all">全部</button>
+            <button class="filter-btn" data-filter="Person">👤 Person</button>
+            <button class="filter-btn" data-filter="Place">📍 Place</button>
+            <button class="filter-btn" data-filter="Object">🎁 Object</button>
+            <button class="filter-btn" data-filter="Event">🎬 Event</button>
+        </div>
+        <div id="storyList"></div>
+        <div style="margin-top:12px; font-size:12px; color:var(--text); opacity:0.7;">
+            <span id="progressInfo">进度: 0%</span>
+        </div>
+    </aside>
+    <main class="main" id="mainContent">
+        <div class="top-bar">
+            <div class="left">
+                <button id="toggleSidebar" style="background:none;border:none;font-size:20px;cursor:pointer;">☰</button>
+                <span style="font-weight:600;">📖 雅思口语Part2 · 串题宝典</span>
+            </div>
+            <div class="right">
+                <button class="trans-toggle" id="transToggle">🌐 中文</button>
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+                <button class="btn-outline" id="exportAllWord">📄 导出全部Word</button>
+                <button class="btn-outline" id="exportPDF">📕 导出PDF</button>
+                <button class="btn-outline" id="exportCurrentStoryWord">📄 导出当前Story</button>
+            </div>
+        </div>
+        <div id="storiesContainer"></div>
+        <button class="scroll-top" id="scrollTopBtn">↑</button>
+    </main>
+</div>
+
+<script>
+// ============================================================
+// 完整数据：13个故事，51个话题，中英对照
+// ============================================================
+const storiesData = [
+  // 故事1: Jessie
+  {
+    id: 'story-jessie',
+    title: '🧑 故事1: 我的堂姐 Jessie',
+    topics: [
+      {
+        id: 't1',
+        title: '1. 从事医疗行业的人',
+        tag: 'Person',
+        answer: `<p>Well, I'm going to talk about my cousin Jessie, who works in the medical field. Honestly, <span class="highlight-phrase">she's the person I'm most proud of in my family</span>. She was born into a military family and grew up in a military compound, so she's always been quite disciplined. I've known her my whole life. Right now, she works as a doctor at a top-tier hospital.</p><p>But the real story is how she got there. When she was in junior high, <span class="highlight-phrase">she volunteered at a school for autistic children</span>. Seeing the kids' daily lives really moved her, and that's when she decided to study medicine. The journey was really tough, though. The first time she took the Gaokao, she didn't get into her dream medical school. It was a huge setback. But <span class="highlight-phrase">she's incredibly good at planning</span> — she always has been. <span class="highlight-phrase">She made a detailed daily timeline</span> and decided to retake the exam the next year, even though there was a chance the format would change. <span class="highlight-phrase">She studied day and night</span> and eventually got into that medical school.</p><p>Now, as a doctor, <span class="highlight-phrase">she never stops learning</span>, which I really admire. Her determination and ability to overcome such a challenge just inspire me so much.</p>`,
+        translation: `<p>嗯，我要说的是我的堂姐Jessie，她从事医疗行业。说实话，她是我家里最让我感到骄傲的人。她出生在军人家庭，在部队大院长大，所以一直很自律。我从小就认识她。现在她在一家顶级医院当医生。</p><p>但真正的故事是她怎么走到这一步的。初中的时候，她在自闭症儿童学校做志愿者。看到那些孩子的日常生活，她很受触动，于是决定学医。但这条路很艰难。第一次高考，她没考上心仪的医学院，是个很大的打击。但她特别擅长做计划，她总是这样。她制定了详细的每日时间表，决定复读一年，尽管第二年的考试形式可能会变。她日以继夜地学习，最终考上了那所医学院。</p><p>现在作为一名医生，她从未停止学习，这一点我很钦佩。她的决心和克服挑战的能力真的很激励我。</p>`,
+        reuse: ['she\'s the person I\'m most proud of in my family','she volunteered at a school for autistic children','she\'s incredibly good at planning','she made a detailed daily timeline','she studied day and night','she never stops learning']
+      },
+      {
+        id: 't2',
+        title: '2. 事业成功的人',
+        tag: 'Person',
+        answer: `<p>I'd like to describe a truly successful person I know — my cousin Jessie. Actually, <span class="highlight-phrase">she's the person I'm most proud of in my family</span>. She was born into a military family and grew up in a military compound, which gave her a lot of self-discipline. What makes her successful is her career as a doctor at a top-tier hospital, but the road there was anything but easy.</p><p>You see, when she was in junior high, <span class="highlight-phrase">she volunteered at a school for autistic children</span>, and that experience touched her so deeply that she decided to become a doctor. However, the first time she took the Gaokao, she failed to get into her dream medical school. That was a massive failure. But she didn't give up — <span class="highlight-phrase">she's incredibly good at planning</span>, so <span class="highlight-phrase">she made a detailed daily timeline</span> and chose to retake the exam, even though the exam might be reformed the next year. <span class="highlight-phrase">She studied day and night</span>, and finally she made it into medical school.</p><p>Now she's a successful doctor at a top-tier hospital, and <span class="highlight-phrase">she never stops learning</span> — she keeps attending training and reading journals. For me, true success isn't just about the result; it's about overcoming challenges, and Jessie absolutely embodies that.</p>`,
+        translation: `<p>我想描述一个我认识的真正成功的人——我的堂姐Jessie。她是我家里最让我骄傲的人。她出生在军人家庭，在部队大院长大，这给了她很强的自律性。她成功是因为她在一家顶级医院当医生，但这条路一点都不容易。</p><p>初中的时候，她在自闭症儿童学校做志愿者，那次经历深深触动了她，她决定学医。但第一次高考她没考上理想的医学院，是一次巨大的失败。但她没有放弃——她特别擅长做计划，所以她制定了详细的每日时间表，决定复读，尽管来年考试可能改革。她日以继夜地学习，最终考上了医学院。</p><p>现在她是一名成功的医生，并且从未停止学习——她不断参加培训和阅读期刊。对我来说，真正的成功不仅是结果，更是克服挑战的过程，Jessie完全体现了这一点。</p>`,
+        reuse: ['she\'s the person I\'m most proud of in my family','she volunteered at a school for autistic children','she\'s incredibly good at planning','she made a detailed daily timeline','she studied day and night','she never stops learning']
+      },
+      {
+        id: 't3',
+        title: '3. 为家人骄傲',
+        tag: 'Person',
+        answer: `<p>The family member I'm most proud of is without a doubt my cousin Jessie. <span class="highlight-phrase">She's the person I'm most proud of in my family</span>. She was born into a military family and grew up in a military compound, and I've always looked up to her. Right now, she works as a doctor at a top-tier hospital, but the reason I'm so proud of her has a lot to do with her journey.</p><p>When she was in junior high, <span class="highlight-phrase">she volunteered at a school for autistic children</span>. That experience made a huge impression on her, and she set her heart on studying medicine. Sadly, the first time she took the Gaokao, she didn't get into her dream medical school. Honestly, it was a really low point for her. But <span class="highlight-phrase">she's incredibly good at planning</span> — she's always been like that. <span class="highlight-phrase">She made a detailed daily timeline</span> for her revision, decided to retake the exam the next year, and <span class="highlight-phrase">studied day and night</span>. Her hard work paid off and she got into medical school.</p><p>Even now, as a busy doctor, <span class="highlight-phrase">she never stops learning</span>. I'm just so proud of how she turned a huge failure into something so meaningful. She really shows that with determination and a good plan, you can get through anything.</p>`,
+        translation: `<p>我最骄傲的家人毫无疑问是我的堂姐Jessie。她是我家里最让我骄傲的人。她出生在军人家庭，在部队大院长大，我一直很崇拜她。现在她在一家顶级医院当医生，但我为她骄傲的原因更多是她的经历。</p><p>初中的时候，她在自闭症儿童学校做志愿者，那次经历给她留下了深刻印象，她决定学医。可惜第一次高考她没考上理想的医学院，那是她人生的低谷。但她特别擅长做计划，她总是这样。她制定了详细的复习时间表，决定复读，日以继夜地学习。她的努力得到了回报，最终考上了医学院。</p><p>即使现在作为繁忙的医生，她也从未停止学习。我为她能把巨大的失败变成有意义的事情感到骄傲。她证明了只要有决心和好的计划，就能克服任何困难。</p>`,
+        reuse: ['she\'s the person I\'m most proud of in my family','she volunteered at a school for autistic children','she\'s incredibly good at planning','she made a detailed daily timeline','she studied day and night','she never stops learning']
+      },
+      {
+        id: 't4',
+        title: '4. 擅长做计划的人',
+        tag: 'Person',
+        answer: `<p>I'm going to talk about someone who is incredibly good at planning — my cousin Jessie. Actually, <span class="highlight-phrase">she's the person I'm most proud of in my family</span>. She was born into a military family and grew up in a military compound, which I think really shaped her disciplined personality.</p><p>Ever since we were kids, I noticed that she plans everything, from her daily timeline to the big steps in her life. The best example of this is how she handled failing the Gaokao. She had wanted to become a doctor ever since <span class="highlight-phrase">she volunteered at a school for autistic children</span> in junior high. But the first time she took the exam, she didn't get into her dream medical school. Most people would have been completely lost, but not Jessie. <span class="highlight-phrase">She's incredibly good at planning</span>, so <span class="highlight-phrase">she made a detailed daily timeline</span> straight away. She decided to retake the exam the next year, even though the format was likely to change. <span class="highlight-phrase">She studied day and night</span>, following her plan strictly, and eventually she got into that medical school.</p><p>Now she works as a doctor at a top-tier hospital, and <span class="highlight-phrase">she never stops learning</span> — she still uses those planning skills to balance work and study. I really admire how her ability to plan helped her turn things around.</p>`,
+        translation: `<p>我要说的是一个特别擅长做计划的人——我的堂姐Jessie。她是我家里最让我骄傲的人。她出生在军人家庭，在部队大院长大，我觉得这造就了她自律的性格。</p><p>从小我就注意到她计划一切，从每天的时间表到人生的重大步骤。最好的例子就是她应对高考失利的方式。她初中的时候在自闭症儿童学校做志愿者，就决心学医。但第一次高考她没考上理想的医学院。大多数人可能会不知所措，但Jessie没有。她特别擅长做计划，所以马上制定了详细的每日时间表。她决定复读，尽管来年考试可能改革。她日以继夜地学习，严格遵循计划，最终考上了医学院。</p><p>现在她在一家顶级医院当医生，并且从未停止学习——她仍然用那些计划技巧来平衡工作和学习。我真的很欣赏她的计划能力如何帮助她扭转局面。</p>`,
+        reuse: ['she\'s the person I\'m most proud of in my family','she volunteered at a school for autistic children','she\'s incredibly good at planning','she made a detailed daily timeline','she studied day and night','she never stops learning']
+      },
+      {
+        id: 't5',
+        title: '5. 完成困难挑战的人',
+        tag: 'Person',
+        answer: `<p>I'd like to describe my cousin Jessie, who completed an incredibly difficult challenge. To be honest, <span class="highlight-phrase">she's the person I'm most proud of in my family</span>. She was born into a military family and grew up in a military compound, and I think that background gave her a lot of mental strength.</p><p>The difficult challenge she overcame was getting into medical school after failing the Gaokao the first time. You see, ever since junior high, when <span class="highlight-phrase">she volunteered at a school for autistic children</span>, she had dreamed of becoming a doctor. But when she took the Gaokao, she didn't get into her dream school. It was a devastating blow. What made it even more challenging was that the exam was expected to change the next year — it was a huge risk to retake it. Still, <span class="highlight-phrase">she's incredibly good at planning</span>, so <span class="highlight-phrase">she made a detailed daily timeline</span> and decided to go for it. <span class="highlight-phrase">She studied day and night</span>, kept herself on track, and eventually, she made it into that medical school.</p><p>Today, she's a successful doctor at a top-tier hospital, and <span class="highlight-phrase">she never stops learning</span>. I find it so inspiring that she turned such a tough challenge into a real achievement. Her story always reminds me that with a solid plan and hard work, almost any challenge can be completed.</p>`,
+        translation: `<p>我想描述我的堂姐Jessie，她完成了一个非常困难的挑战。她是我家里最让我骄傲的人。她出生在军人家庭，在部队大院长大，我觉得那背景给了她很强的精神力量。</p><p>她克服的困难挑战是第一次高考失利后考上医学院。从初中在自闭症儿童学校做志愿者时，她就梦想成为医生。但第一次高考没考上理想的学校，是个毁灭性的打击。更困难的是，来年考试可能改革，复读风险很大。但她特别擅长做计划，所以她制定了详细的每日时间表，决定尝试。她日以继夜地学习，保持进度，最终考上了医学院。</p><p>现在她是一名成功的医生，并且从未停止学习。我觉得她把如此艰难的挑战变成真正的成就，真的很激励人。她的故事总提醒我，只要有扎实的计划和努力，几乎任何挑战都能完成。</p>`,
+        reuse: ['she\'s the person I\'m most proud of in my family','she volunteered at a school for autistic children','she\'s incredibly good at planning','she made a detailed daily timeline','she studied day and night','she never stops learning']
+      },
+      {
+        id: 't11',
+        title: '11. 擅长学习语言的人',
+        tag: 'Person',
+        answer: `<p>I want to talk about my friend Jessie, who is absolutely brilliant at learning languages. She's an English major and she's always been the top student in her class. She's passionate about English literature and linguistics, and she often shares interesting things she learns from her research, like corpus linguistics and other fascinating topics.</p><p>She's so dedicated to her studies that she often forgets to check her phone. I remember sending her messages inviting her to dinner, and she'd reply two or even three days later. She's always busy — even when waiting for a taxi, she'd be reading or working on her laptop. But despite her busy schedule, she's incredibly reliable when it matters most.</p><p>Once, I had to give a presentation in class and I was really nervous. Jessie helped me practice my spoken English, polish my slides, and go over all the details. She shared all her language-learning tips with me without holding anything back. Her generosity and expertise really saved me that day.</p>`,
+        translation: `<p>我想谈谈我的朋友Jessie，她在学习语言方面非常出色。她是英语专业，一直是班里的第一名。她热爱英语文学和语言学，经常分享她从研究中获得的有趣知识，比如语料库语言学等。</p><p>她对学习非常投入，经常忘记看手机。我记得给她发消息约她吃饭，她两三天后才回复。她总是很忙——即使等出租车时也在看书或用电脑。但尽管她日程很满，在关键时刻她非常可靠。</p><p>有一次我需要在课堂上做演讲，我很紧张。Jessie帮我练习口语，完善幻灯片，检查所有细节。她毫无保留地分享了她学习语言的技巧。她的慷慨和专业真的帮了我大忙。</p>`,
+        reuse: ['my friend Jessie','brilliant at learning languages','top student','dedicated to her studies','incredibly reliable']
+      },
+      {
+        id: 't12',
+        title: '12. 长时间不回信息的人',
+        tag: 'Person',
+        answer: `<p>I know someone who often takes a really long time to reply to messages — my friend Jessie. She's an English major and she's extremely dedicated to her studies. She's always busy with her coursework, research, and language practice. I remember sending her messages asking if she wanted to grab dinner, and she'd reply two or even three days later.</p><p>She's the kind of person who is always learning. Even when she's waiting for a taxi, she'd be reading or working on her laptop. So she simply doesn't have much time for social media or quick replies. But honestly, I've never been upset about it because I know how hard she works.</p><p>What's more, when I really needed her help — like when I had to give a presentation and was totally unprepared — she was there for me. She helped me practice my spoken English, improve my slides, and gave me all her language-learning tips. So even though she's slow at replying, she's always reliable when it counts. That's what matters to me.</p>`,
+        translation: `<p>我认识一个经常很久才回消息的人——我的朋友Jessie。她是英语专业，对学习非常投入。她总是忙于课程、研究和语言练习。我记得给她发消息问她要不要一起吃晚饭，她两三天后才回复。</p><p>她是那种一直在学习的人，即使等出租车时也在看书或用电脑。所以她确实没有太多时间看社交媒体或快速回复。但说实话，我从未因此生气，因为我知道她多努力。</p><p>更重要的是，当我真的需要她帮助时——比如我要做演讲但完全没准备好——她总会帮我。她帮我练习口语，改进幻灯片，分享所有技巧。所以即使她回消息慢，在关键时刻她总是可靠的。这对我来说才是最重要的。</p>`,
+        reuse: ['my friend Jessie','dedicated to her studies','always learning','reliable when it counts']
+      },
+      {
+        id: 't13',
+        title: '13. 公开发言的人',
+        tag: 'Person',
+        answer: `<p>I'd like to talk about my friend Jessie, who is an excellent public speaker. She's an English major and she's always been confident when speaking in front of others. I remember once we had to give individual presentations in class, and I was really nervous because I wasn't familiar with the topic. But Jessie was calm and well-prepared.</p><p>She helped me a lot with that presentation. She practiced spoken English with me, gave me feedback on my slides, and went through every detail. She shared all her language-learning techniques with me and encouraged me to be more confident. On the day of the presentation, she spoke clearly and naturally, and everyone was impressed.</p><p>What I admire most is her ability to stay composed and articulate, even under pressure. She's not only good at languages but also at communicating her ideas effectively. Watching her speak in public really inspired me to improve my own presentation skills. She's definitely someone I look up to when it comes to public speaking.</p>`,
+        translation: `<p>我想谈谈我的朋友Jessie，她是一位出色的公众演讲者。她是英语专业，在众人面前讲话一直很自信。我记得有一次我们必须在课堂上做个人演讲，我很紧张因为不熟悉话题。但Jessie很冷静，准备充分。</p><p>她在那次演讲中帮了我很多。她和我练习口语，给我的幻灯片提意见，检查每个细节。她分享了所有语言学习技巧，鼓励我更自信。演讲那天，她讲得清晰自然，大家都印象深刻。</p><p>我最佩服的是她在压力下也能保持镇定和表达清晰。她不仅擅长语言，也擅长有效传达想法。看她公开演讲真的激励我提高自己的演讲能力。在公众演讲方面，她绝对是我敬佩的人。</p>`,
+        reuse: ['my friend Jessie','excellent public speaker','helped me a lot','shared her techniques','inspired me']
+      }
+    ]
+  },
+  // 故事2: 小丽
+  {
+    id: 'story-xiaoli',
+    title: '🌿 故事2: 童年好友 小丽',
+    topics: [
+      {
+        id: 't6',
+        title: '6. 喜欢种植物的人',
+        tag: 'Person',
+        answer: `<p>I'd like to talk about my childhood friend Xiaoli, who absolutely loves growing plants. She's one of the most nature-loving people I know. Her balcony is like a small garden — she grows mint, pothos, and succulents there. She often tells me that more plants mean cleaner air for us to breathe.</p><p>But she's not just a plant lover; she's also really creative. One summer, the river near our street got polluted with waste water and garbage. It smelled awful and everyone was worried. Xiaoli observed the situation for a few days and came up with a smart idea. She organized the neighbors to make floating beds from discarded plastic bottles and planted water-purifying plants like water hyacinths and water lilies on them. She also contacted the community office to help clean up the garbage. A few months later, the water was much clearer.</p><p>That experience really impressed me. Since then, she's become even more active in environmental protection. She even drafted a proposal to push for a law that would ban free plastic bags at supermarkets and wet markets, encouraging people to use cloth bags or bamboo baskets instead.</p>`,
+        translation: `<p>我想谈谈我的童年好友小丽，她非常喜欢种植物。她是我认识的最热爱自然的人之一。她的阳台就像一个小花园——她种了薄荷、绿萝和多肉。她常告诉我，更多植物意味着我们能呼吸到更干净的空气。</p><p>但她不只是植物爱好者，她也很聪明。有一年夏天，我们街道附近的河流被废水和垃圾污染了，气味难闻，大家都很担心。小丽观察了几天，想出了一个好主意。她组织邻居用废弃的塑料瓶做成浮床，在上面种了水葫芦和睡莲等净化水质的水生植物。她还联系了社区办公室帮忙清理垃圾。几个月后，水质明显变清了。</p><p>那次经历真的让我印象深刻。从那以后，她更加积极参与环保活动。她甚至起草了一份提案，推动禁止超市和菜市场免费提供塑料袋，鼓励大家使用布袋或竹篮。</p>`,
+        reuse: ['my childhood friend Xiaoli','loves growing plants','came up with a smart idea','organized the neighbors','really impressed me']
+      },
+      {
+        id: 't7',
+        title: '7. 鼓励环保的人',
+        tag: 'Person',
+        answer: `<p>I want to talk about my childhood friend Xiaoli, who is a true advocate for environmental protection. She's the kind of person who not only loves nature but also encourages others to take action. Her balcony is full of plants — mint, pothos, and succulents — and she always tells me how important plants are for clean air.</p><p>What really shows her commitment to the environment is the way she solved a pollution problem in our neighborhood. The river near our street was polluted with waste water and garbage, and it smelled terrible. Xiaoli didn't just complain — she came up with a smart idea. She organized the neighbors to make floating beds from discarded plastic bottles and plant water-purifying plants like water hyacinths. She also worked with the community office to clean up the garbage. Within months, the river became clean again.</p><p>After that, she became even more passionate about protecting the environment. She drafted a proposal to ban free plastic bags at supermarkets and wet markets, encouraging people to use cloth or bamboo baskets. Her actions really inspired me and many others in the community.</p>`,
+        translation: `<p>我想谈谈我的童年好友小丽，她是一个真正的环保倡导者。她是那种不仅热爱自然，还鼓励他人采取行动的人。她的阳台上种满了植物——薄荷、绿萝和多肉——她总是告诉我植物对清洁空气有多重要。</p><p>真正显示她对环保承诺的是她解决我们社区污染问题的方式。我们街道附近的河流被废水和垃圾污染，气味难闻。小丽没有抱怨——她想出了一个好主意。她组织邻居用废弃塑料瓶做成浮床，种上水葫芦等净化植物。她还和社区办公室合作清理垃圾。几个月后，河流又变清了。</p><p>之后，她对环保更加热情。她起草提案，禁止超市和菜市场免费提供塑料袋，鼓励使用布或竹篮。她的行动真的激励了我和社区里很多人。</p>`,
+        reuse: ['my childhood friend Xiaoli','loves growing plants','came up with a smart idea','organized the neighbors','inspired me and many others']
+      },
+      {
+        id: 't8',
+        title: '8. 机智解决问题的人',
+        tag: 'Person',
+        answer: `<p>I'd like to talk about my childhood friend Xiaoli, who is really good at solving problems in creative ways. She's always been observant and quick-thinking. One summer, the river near our street got heavily polluted with waste water and garbage, and it started to smell really bad. Everyone was worried, but nobody knew what to do.</p><p>Xiaoli spent a few days observing the situation and then came up with a smart idea. She organized the neighbors to collect discarded plastic bottles and turn them into floating beds. Then she planted water-purifying plants like water hyacinths and water lilies on these floating beds. She even contacted the community office to help remove the garbage. It was a simple but brilliant solution. A few months later, the water quality improved dramatically, and the river was clean again.</p><p>I was so impressed by her ability to find a practical solution to a difficult problem. She didn't just wait for others to fix it — she took action and inspired the whole community. That's why I think she's one of the most resourceful people I know.</p>`,
+        translation: `<p>我想谈谈我的童年好友小丽，她非常善于用创造性的方式解决问题。她一直观察力强、思维敏捷。有一年夏天，我们街道附近的河流被废水和垃圾严重污染，开始散发臭味。大家都很担心，但没人知道该怎么办。</p><p>小丽花几天观察情况，然后想出了一个好主意。她组织邻居收集废弃的塑料瓶，做成浮床。然后在浮床上种了水葫芦和睡莲等净化植物。她还联系了社区办公室帮助清理垃圾。这是一个简单但绝妙的解决方案。几个月后，水质明显改善，河流又变清了。</p><p>我真的很佩服她能为难题找到实际解决方案的能力。她没有等着别人去解决——她采取行动，激励了整个社区。所以我觉得她是我认识的最有办法的人之一。</p>`,
+        reuse: ['my childhood friend Xiaoli','came up with a smart idea','organized the neighbors','really impressed me']
+      },
+      {
+        id: 't9',
+        title: '9. 乐于助人的人',
+        tag: 'Person',
+        answer: `<p>I want to describe my childhood friend Xiaoli, who is one of the most helpful people I've ever met. She's always ready to lend a hand, whether it's for her friends or for the wider community. She loves growing plants and has turned her balcony into a small garden, but her kindness goes way beyond that.</p><p>I remember one summer when the river near our street got polluted with waste water and garbage. The whole neighborhood was worried, but Xiaoli took the initiative. She came up with a smart idea to clean the river using floating beds made from discarded plastic bottles, planted with water-purifying plants. She organized the neighbors to help and also contacted the community office to remove the garbage. Within a few months, the river was clean again. She didn't have to do it, but she did it because she cared.</p><p>She's also very active in promoting environmental protection. She drafted a proposal to ban free plastic bags at supermarkets and wet markets, encouraging people to use reusable bags. Her kindness and willingness to help others have made a real difference in our community.</p>`,
+        translation: `<p>我想描述我的童年好友小丽，她是我见过的最乐于助人的人之一。她总是乐于伸出援手，无论是对朋友还是对社区。她喜欢种植物，把阳台变成了小花园，但她的善良远不止于此。</p><p>我记得有一年夏天，我们街道附近的河流被废水和垃圾污染了。整个社区都很担心，但小丽主动站了出来。她想出了一个好主意，用废弃塑料瓶做成浮床，种上净化植物来清理河流。她组织邻居帮忙，还联系了社区办公室清理垃圾。几个月后，河流变清了。她本不必这么做，但她做了，因为她关心。</p><p>她也积极参与环保推广。她起草提案，禁止超市和菜市场免费提供塑料袋，鼓励使用可重复使用的袋子。她的善良和助人精神在社区里产生了真正的影响。</p>`,
+        reuse: ['my childhood friend Xiaoli','came up with a smart idea','organized the neighbors','made a real difference']
+      },
+      {
+        id: 't10',
+        title: '10. 童年好友',
+        tag: 'Person',
+        answer: `<p>I'd like to talk about my childhood friend Xiaoli. We grew up together in the same neighborhood, and she's been one of my closest friends since primary school. She's a very kind and creative person, and she loves nature. Her balcony is full of plants — mint, pothos, and succulents — and she's always telling me about the benefits of greenery.</p><p>One thing I remember vividly is how she helped clean up the river near our street when it got polluted. The water was full of garbage and smelled terrible. Xiaoli came up with a smart idea to use discarded plastic bottles as floating beds for water-purifying plants. She organized the neighbors and contacted the community office to remove the garbage. A few months later, the river was clean again. I was so impressed by her resourcefulness and determination.</p><p>She's also an environmental advocate. She drafted a proposal to ban free plastic bags at supermarkets and wet markets, encouraging people to use cloth or bamboo baskets. I really admire her passion and her ability to turn ideas into action. She's definitely one of the most inspiring people I know.</p>`,
+        translation: `<p>我想谈谈我的童年好友小丽。我们在同一个社区长大，从小学起她就是我最好的朋友之一。她是一个非常善良和有创造力的人，热爱自然。她的阳台上种满了植物——薄荷、绿萝和多肉——她总是告诉我绿色植物的好处。</p><p>我记忆深刻的一件事是，当河流被污染时，她帮忙清理。水里满是垃圾，气味难闻。小丽想出一个好主意，用废弃塑料瓶做浮床，种上净化植物。她组织邻居，联系社区办公室清理垃圾。几个月后，河流变清了。她的聪明才智和决心让我印象深刻。</p><p>她也支持环保。她起草提案，禁止超市和菜市场免费提供塑料袋，鼓励使用布或竹篮。我真的很欣赏她的热情和将想法付诸行动的能力。她绝对是我认识的最鼓舞人心的人之一。</p>`,
+        reuse: ['my childhood friend Xiaoli','came up with a smart idea','organized the neighbors','really impressed me']
+      },
+      {
+        id: 't51',
+        title: '51. 想实施的环保法律',
+        tag: 'Event',
+        answer: `<p>I'd like to talk about an environmental law I would love to see implemented — banning free plastic bags at supermarkets and wet markets, and encouraging people to use cloth bags or bamboo baskets. This idea actually came from my childhood friend Xiaoli, who is very passionate about environmental protection.</p><p>Xiaoli was the one who came up with this idea after she successfully cleaned up a polluted river in our neighborhood using floating beds made from discarded plastic bottles. She realized that plastic waste is a huge problem, and one of the simplest ways to reduce it is to cut down on single-use plastic bags. She drafted a proposal and shared it with the community, and many people supported it.</p><p>I think this law would be very effective because it's simple and easy to implement. It would encourage people to be more mindful of their consumption habits and reduce plastic pollution. It's a small change that could have a big impact on the environment. I really hope that one day this law will be passed, not just in my city, but across the country.</p>`,
+        translation: `<p>我想谈谈一项我很希望实施的环保法律——禁止超市和菜市场免费提供塑料袋，鼓励人们使用布袋或竹篮。这个想法其实来自我的童年好友小丽，她非常热衷于环保。</p><p>小丽在成功用废弃塑料瓶做成浮床清理了社区污染的河流后，提出了这个想法。她意识到塑料垃圾是个大问题，而最简单的减少方法之一就是减少一次性塑料袋。她起草了一份提案，与社区分享，很多人支持她。</p><p>我觉得这项法律会很有效，因为它简单易行。它会鼓励人们更加注意消费习惯，减少塑料污染。这是一个小改变，但可能对环境产生大影响。我真的希望有一天这项法律能通过，不只是在我所在的城市，而是在全国。</p>`,
+        reuse: ['environmental law','plastic bags','my childhood friend Xiaoli','reduce plastic pollution']
+      }
+    ]
+  },
+  // 故事3: 健康与早起
+  {
+    id: 'story-health',
+    title: '🌅 故事3: 健康生活与早起',
+    topics: [
+      {
+        id: 't45',
+        title: '45. 早起的经历',
+        tag: 'Event',
+        answer: `<p>I want to talk about a memorable experience of waking up early. When I was in university, I had a really unhealthy lifestyle — I stayed up late almost every night and couldn't get up in the morning. I didn't think much of it because I was young and thought it wouldn't affect me. But then a physical exam showed that my uric acid levels were high, and that was a wake-up call for me.</p><p>I decided to change my habits and start going to bed earlier. One of the most memorable mornings was when I set my alarm for 9:30 just so I could make it to KFC for breakfast, because they only serve breakfast until 9:30. It sounds silly, but it actually worked! I got up, rushed to KFC, and enjoyed a proper breakfast. That small success motivated me to keep improving my routine.</p><p>Since then, I've made health a priority in my life. I try to sleep earlier and wake up earlier, and I feel much better overall. That early morning KFC trip turned out to be the start of a positive change in my life.</p>`,
+        translation: `<p>我想谈谈一次难忘的早起经历。大学时我的生活方式很不健康——几乎每晚熬夜，早上起不来。我当时没太在意，因为年轻，觉得不会有影响。但一次体检发现我的尿酸偏高，这给我敲响了警钟。</p><p>我决定改变习惯，开始早点睡觉。最难忘的一个早晨是我把闹钟设在9：30，只为赶去肯德基吃早餐，因为他们的早餐只供应到9：30。听起来有点傻，但真的有效！我起床后冲到肯德基，好好吃了一顿早餐。那个小小的成功激励我继续改善作息。</p><p>从那以后，我把健康放在第一位。我试着早睡早起，整体感觉好多了。那次早上去肯德基成了我生活中积极改变的开端。</p>`,
+        reuse: ['unhealthy lifestyle','uric acid levels high','KFC breakfast','health a priority']
+      },
+      {
+        id: 't46',
+        title: '46. 改变观点的经历',
+        tag: 'Event',
+        answer: `<p>I want to talk about an experience that completely changed my perspective on health. When I was in university, I had a very unhealthy lifestyle — I stayed up late every night and had trouble getting up in the morning. I thought it was normal because I was young and full of energy, so I didn't take it seriously.</p><p>But then a routine physical exam showed that my uric acid levels were higher than normal. That scared me. I realized that my bad habits were actually affecting my body. It was a real wake-up call. From that moment on, I started to take my health seriously. I began to go to bed earlier, exercise more, and eat better.</p><p>One of the small but meaningful steps was waking up early to have breakfast at KFC. It sounds trivial, but that simple act made me feel more in control of my life. Now, health is one of my top priorities. This experience taught me that you can't take your body for granted, no matter how young you are.</p>`,
+        translation: `<p>我想谈谈一次彻底改变我对健康看法的经历。大学时我的生活方式很不健康——每晚熬夜，早上起不来。我觉得这很正常，因为年轻有活力，没当回事。</p><p>但一次常规体检显示我的尿酸水平偏高，这让我害怕了。我意识到我的坏习惯真的在影响身体。这是一个真正的警钟。从那一刻起，我开始认真对待健康。我开始早睡、多运动、吃得更好。</p><p>其中一个虽小但有意义的步骤就是早起去肯德基吃早餐。听起来微不足道，但这个简单的举动让我感觉更能掌控自己的生活。现在，健康是我的首要任务之一。这次经历告诉我，无论多年轻，都不能把身体当作理所当然。</p>`,
+        reuse: ['unhealthy lifestyle','uric acid levels high','wake-up call','health a priority']
+      },
+      {
+        id: 't47',
+        title: '47. 一直以来的追求',
+        tag: 'Event',
+        answer: `<p>Something I've been pursuing for a long time is good health. It wasn't always a priority for me, though. When I was in university, I had a terrible lifestyle — I stayed up late almost every night and struggled to get up in the morning. I thought I was invincible because I was young. But then a physical exam showed that my uric acid levels were high, and that was a real shock.</p><p>Since then, I've made health my number one goal. I started going to bed earlier, eating more balanced meals, and exercising regularly. It wasn't easy at first, but small steps like waking up early for breakfast helped me build better habits. Now I feel more energetic and focused than ever before.</p><p>Health is not just about avoiding illness — it's about having the energy to enjoy life and achieve your goals. That's why I'm committed to maintaining a healthy lifestyle. It's a long-term pursuit, but I know it's worth it. I want to be healthy not just for myself, but also for the people who care about me.</p>`,
+        translation: `<p>我长期追求的一件事就是健康。但它并非一直是我的优先事项。大学时我的生活方式很糟糕——几乎每晚熬夜，早上起不来。我因为年轻，觉得自己无敌。但一次体检显示尿酸偏高，那真是让人震惊。</p><p>从那以后，我把健康作为首要目标。我开始早睡，饮食更均衡，规律锻炼。开始不容易，但像早起吃早餐这样的小步骤帮我养成了好习惯。现在我感觉比以前更有活力和专注力。</p><p>健康不只是避免疾病——它关乎有精力享受生活和实现目标。这就是我坚持健康生活方式的原因。这是一个长期追求，但我知道它值得。我希望健康不仅为自己，也为关心我的人。</p>`,
+        reuse: ['good health','unhealthy lifestyle','uric acid levels high','health a priority']
+      }
+    ]
+  },
+  // 故事4: 苏州旅行
+  {
+    id: 'story-suzhou',
+    title: '🏞️ 故事4: 苏州旅行',
+    topics: [
+      {
+        id: 't15',
+        title: '15. 宜居之地',
+        tag: 'Place',
+        answer: `<p>For me, the most livable city in China is Suzhou. I first visited Suzhou after my Gaokao, when I planned a trip with my friends. Unfortunately, my friend couldn't make it in the end, so I went with my parents instead. We drove there, and I fell in love with the city immediately.</p><p>What makes Suzhou so livable is its amazing urban planning. Unlike my hometown Nanjing, Suzhou has preserved its old town area very well. The city center is filled with low-rise traditional buildings, small bridges, and flowing water — it's so peaceful and beautiful. Every time I walked along the canals, I felt like I was in a traditional Chinese painting.</p><p>The pace of life there is also much slower and more relaxed. People seem to enjoy their daily lives without the rush and stress of big modern cities. The combination of natural beauty, cultural heritage, and a comfortable lifestyle makes Suzhou my ideal place to live. I would definitely recommend it to anyone who wants to experience the charm of southern China.</p>`,
+        translation: `<p>对我来说，中国最宜居的城市是苏州。我第一次去苏州是在高考后，本来计划和朋友一起去，但最后朋友去不了，我就和父母去了。我们开车去，我立刻爱上了这个城市。</p><p>苏州宜居的原因在于它出色的城市规划。与我的家乡南京不同，苏州很好地保留了老城区。市中心是低矮的传统建筑、小桥流水——非常宁静美丽。每次沿着运河走，我都觉得自己置身于传统中国画中。</p><p>那里的生活节奏也更慢、更放松。人们似乎享受着日常生活，没有大城市的匆忙和压力。自然美景、文化遗产和舒适生活方式的结合，使苏州成为我理想中的居住地。我绝对会推荐给想体验江南魅力的人。</p>`,
+        reuse: ['Suzhou','after my Gaokao','went with my parents','peaceful and beautiful','traditional Chinese painting']
+      },
+      {
+        id: 't16',
+        title: '16. 不得不改变计划的经历',
+        tag: 'Event',
+        answer: `<p>I want to talk about a time when I had to change my travel plans. After my Gaokao, I planned a trip to Suzhou with a group of friends. We were all really excited about it — we had booked everything and made detailed itineraries. But unfortunately, a few days before we were supposed to leave, my best friend told me she couldn't go because of some family issues.</p><p>At first, I was really disappointed. I had been looking forward to this trip for months. But instead of canceling everything, I decided to go with my parents instead. We drove to Suzhou and stayed in a hotel in the city center. To my surprise, the trip turned out to be even better than I had imagined. Suzhou was absolutely beautiful — with its old buildings, small bridges, and peaceful canals. I enjoyed every moment there.</p><p>This experience taught me that sometimes changes in plans can lead to unexpected happiness. I ended up loving Suzhou so much that it's now my favorite city in China. I'm actually glad that my friend couldn't come, because otherwise I might not have had such a wonderful trip with my parents.</p>`,
+        translation: `<p>我想谈谈一次不得不改变旅行计划的经历。高考后，我和一群朋友计划去苏州旅行。我们都很兴奋——订好了所有东西，做了详细的行程。但不幸的是，出发前几天，我最好的朋友告诉我她去不了，因为家里有事。</p><p>一开始我很失望，因为我已经期待这次旅行好几个月了。但我不想取消一切，决定和父母一起去。我们开车到苏州，住在市中心的一家酒店。出乎意料的是，这次旅行比我预想的还要好。苏州非常美丽——古老的建筑、小桥、宁静的运河。我在那里享受每一刻。</p><p>这次经历告诉我，有时计划改变会带来意想不到的快乐。我最后如此喜欢苏州，现在它是我最喜欢的中国城市。我甚至庆幸朋友没来，否则我可能不会和父母有如此美好的旅行。</p>`,
+        reuse: ['Suzhou','after my Gaokao','went with my parents','peaceful and beautiful']
+      },
+      {
+        id: 't17',
+        title: '17. 推荐的度假胜地',
+        tag: 'Place',
+        answer: `<p>I'd like to recommend Suzhou as a perfect holiday destination. I first went there after my Gaokao, when I originally planned to go with my friends, but ended up going with my parents. And honestly, it was one of the best trips I've ever had.</p><p>Suzhou is famous for its classical gardens, ancient canals, and traditional architecture. The city center is full of low-rise buildings, small bridges, and flowing water, which creates a very peaceful and romantic atmosphere. I remember walking along the canals and feeling like I was in a traditional Chinese painting. The pace of life there is so relaxed — it's a great escape from the busy city life.</p><p>There are also many delicious local foods to try, like sweet and savory dumplings and various kinds of pastries. Whether you're interested in history, culture, or just want to relax, Suzhou has something for everyone. I highly recommend it to anyone looking for a unique and memorable vacation experience.</p>`,
+        translation: `<p>我想推荐苏州作为一个完美的度假目的地。我第一次去是在高考后，本来计划和朋友一起，但最后和父母去了。说实话，那是我经历过最好的旅行之一。</p><p>苏州以古典园林、古运河和传统建筑闻名。市中心是低矮建筑、小桥流水，营造出非常宁静浪漫的氛围。我记得沿着运河走，感觉自己在中国画里。那里的生活节奏很放松——是逃离繁忙城市生活的好去处。</p><p>还有很多美食可以尝试，比如甜咸饺子和各种糕点。无论你对历史、文化感兴趣，还是只想放松，苏州都有适合你的东西。我强烈推荐给任何寻求独特难忘假期体验的人。</p>`,
+        reuse: ['Suzhou','after my Gaokao','went with my parents','peaceful and romantic','traditional Chinese painting']
+      },
+      {
+        id: 't18',
+        title: '18. 安静的地方',
+        tag: 'Place',
+        answer: `<p>One of the quietest places I've ever been to is Suzhou. I visited it after my Gaokao, when I went there with my parents after my friend couldn't join us. The city center is incredibly peaceful — unlike many modern Chinese cities, Suzhou has preserved its old town area with low-rise traditional buildings, small bridges, and narrow canals.</p><p>I remember walking along the canals in the early morning. There were almost no cars or noisy crowds — just the sound of water flowing and birds singing. It felt like stepping back in time. The locals live a simple and slow-paced life, which adds to the calm atmosphere. Every corner of the old town seemed to tell a story from the past.</p><p>For me, Suzhou is a perfect place to escape from the hustle and bustle of big cities. It's quiet, beautiful, and full of cultural charm. Whenever I feel stressed or overwhelmed, I think of Suzhou and that peaceful feeling comes back to me. I would definitely go there again whenever I need some quiet time.</p>`,
+        translation: `<p>我去过的最安静的地方之一是苏州。高考后我和父母去的，因为朋友不能来。市中心非常宁静——与许多现代中国城市不同，苏州保留了老城区，有低矮的传统建筑、小桥和狭窄的运河。</p><p>我记得清晨沿运河散步，几乎没有汽车或嘈杂的人群——只有流水声和鸟鸣。感觉像回到了过去。当地人过着简单缓慢的生活，增添了平静的氛围。老城的每个角落似乎都在讲述过去的故事。</p><p>对我来说，苏州是逃离大城市喧嚣的完美地方。它安静、美丽、充满文化魅力。每当我感到压力或疲惫时，我就会想起苏州，那种宁静的感觉就会回来。每当需要安静时光，我一定会再去那里。</p>`,
+        reuse: ['Suzhou','after my Gaokao','went with my parents','peaceful','traditional buildings']
+      },
+      {
+        id: 't19',
+        title: '19. 喜欢去的城市',
+        tag: 'Place',
+        answer: `<p>My favorite city to visit is Suzhou. I first discovered it after my Gaokao, when I planned a trip with my friends but ended up going with my parents. From the moment I arrived, I was captivated by its beauty and charm.</p><p>Suzhou is famous for its classical gardens, ancient canals, and well-preserved old town. Unlike my hometown Nanjing, which is full of high-rise buildings, Suzhou's city center is filled with low-rise traditional buildings, small bridges, and flowing water. It feels so peaceful and authentic. I love walking along the canals, exploring the narrow streets, and trying the local snacks. Every visit feels like a journey back in time.</p><p>What I love most about Suzhou is the relaxed atmosphere. People there seem to enjoy life at a slower pace, and the whole city has a sense of harmony between nature and architecture. Whether I'm visiting for sightseeing or just to relax, Suzhou never disappoints me. It's a city that I would recommend to anyone who loves culture, history, and beautiful scenery.</p>`,
+        translation: `<p>我最喜欢去的城市是苏州。我第一次发现它是在高考后，本来计划和朋友去，但最后和父母去了。从到达的那一刻起，我就被它的美丽和魅力吸引住了。</p><p>苏州以古典园林、古运河和保存完好的老城区闻名。与我的家乡南京到处是高楼不同，苏州市中心是低矮的传统建筑、小桥流水。感觉很宁静、真实。我喜欢沿运河散步、探索窄巷、品尝当地小吃。每次去都像一次时光之旅。</p><p>我最喜欢苏州的是它的放松氛围。那里的人们似乎享受更慢的生活节奏，整个城市有自然与建筑的和谐感。无论是观光还是放松，苏州从不让我失望。它是一个我会推荐给热爱文化、历史和美景的人的城市。</p>`,
+        reuse: ['Suzhou','after my Gaokao','went with my parents','peaceful','traditional buildings']
+      }
+    ]
+  },
+  // 故事5: 购物中心
+  {
+    id: 'story-mall',
+    title: '🏬 故事5: 家附近的购物中心',
+    topics: [
+      {
+        id: 't20',
+        title: '20. 高楼',
+        tag: 'Place',
+        answer: `<p>I'd like to talk about a tall building near my home — it's actually a shopping mall. Well, technically it's not a single building but a complex. The main mall is only five floors, but behind it there's a platform that goes up to thirty or forty floors. It's quite an impressive structure.</p><p>Originally, the area was just residential buildings, but later it was redeveloped into this shopping mall. I love going there because the air conditioning is really powerful, which is such a relief during the hot summer. There are also so many restaurants to choose from — everything from local cuisine to international food. It's become my go-to place for shopping and dining.</p><p>The design of the building is pretty modern, with glass facades and a spacious interior. Even though it's not the tallest building in the city, it stands out because of its unique layout. I've spent many happy hours there with my family and friends, and it's definitely one of my favorite places in the neighborhood.</p>`,
+        translation: `<p>我想谈谈我家附近的一座高楼——实际上是一个购物中心。严格来说，它不是一栋楼，而是一个综合体。主商场只有五层，但后面有一个平台，高达三四十层。它是一座令人印象深刻的建筑。</p><p>最初，那片区域是居民楼，后来被改造成购物中心。我喜欢去那里，因为空调很给力，在炎热的夏天很舒服。还有很多餐厅可供选择——从本地菜到国际美食。它已经成了我购物和用餐的首选地。</p><p>建筑的设计相当现代，有玻璃幕墙和宽敞的内部空间。虽然它不是城市里最高的楼，但因为独特的布局而显眼。我和家人朋友在那里度过了许多快乐时光，它绝对是我最喜欢的地方之一。</p>`,
+        reuse: ['shopping mall near my home','five floors','air conditioning is really powerful','many restaurants']
+      },
+      {
+        id: 't21',
+        title: '21. 喜欢购物的地方',
+        tag: 'Place',
+        answer: `<p>My favorite place for shopping is a shopping mall near my home. It's not just one building — the main mall has five floors, but there's also a platform behind it that goes up to about thirty or forty floors. It's a really interesting and modern complex.</p><p>I love shopping there for a few reasons. First, the air conditioning is amazing, which makes it super comfortable even in the middle of summer. Second, there's a huge variety of restaurants — Chinese, Western, Japanese, you name it. I can always find something new and delicious to try. The shops are also great, with a good mix of local and international brands.</p><p>The area used to be residential, but now it's become a popular shopping destination. I often go there with my friends on weekends, and we spend hours browsing the stores, trying new foods, and just hanging out. It's definitely my favorite spot for shopping and leisure in my neighborhood.</p>`,
+        translation: `<p>我最喜欢的购物地点是我家附近的一个购物中心。它不只是一栋楼——主商场有五层，后面还有一个平台，大约三四十层高。它是一个非常有趣和现代的综合体。</p><p>我喜欢去那里购物有几个原因。第一，空调很棒，即使在盛夏也很舒适。第二，有各种各样的餐厅——中餐、西餐、日料，应有尽有。我总能找到新的美食尝试。商店也很好，有本地和国际品牌的良好组合。</p><p>那片区域以前是住宅区，现在成了受欢迎的购物目的地。我经常周末和朋友去那里，花几个小时逛商店、尝试新食物、闲逛。它绝对是我社区里购物和休闲的最爱地点。</p>`,
+        reuse: ['shopping mall near my home','five floors','air conditioning is really powerful','many restaurants']
+      }
+    ]
+  },
+  // 故事6: 饺子
+  {
+    id: 'story-dumpling',
+    title: '🥟 故事6: 饺子与春节',
+    topics: [
+      {
+        id: 't23',
+        title: '23. 特别节日的食物',
+        tag: 'Object',
+        answer: `<p>I'd like to talk about a special holiday food — dumplings, or Jiaozi. In my hometown, it's a tradition to eat dumplings as the first meal of the New Year. They are definitely my favorite food, not just because they taste amazing, but also because of the memories associated with them.</p><p>I love making dumplings as much as eating them. Before the Spring Festival, my mom and I always spend a whole day making a big batch of dumplings to store in the freezer. I help her prepare the filling and roll out the dough. It's become a lovely tradition between us. We chat, laugh, and enjoy each other's company while making them.</p><p>There's something special about eating dumplings that you made with your own hands. They're not just delicious — they represent family, togetherness, and good fortune for the coming year. That's why dumplings will always hold a special place in my heart, and I look forward to making them with my mom every New Year.</p>`,
+        translation: `<p>我想谈谈一种特别的节日食物——饺子。在我的家乡，新年第一餐吃饺子是传统。它们绝对是我最喜欢的食物，不仅因为味道好，还因为与之相关的回忆。</p><p>我喜欢包饺子和吃饺子一样多。春节前，我和妈妈总会花一整天包一大批饺子，冻在冰箱里。我帮她准备馅料和擀皮。这已经成了我们之间美好的传统。我们边做边聊天、大笑，享受彼此的陪伴。</p><p>吃自己亲手包的饺子有种特别的感觉。它们不仅美味——还代表家庭、团聚和来年的好运。所以饺子在我心中永远有特殊的位置，我每年春节都期待和妈妈一起包饺子。</p>`,
+        reuse: ['dumplings / Jiaozi','first meal of the New Year','my mom and I','prepare the filling and roll out the dough']
+      },
+      {
+        id: 't24',
+        title: '24. 跟别人一起做事的经历',
+        tag: 'Event',
+        answer: `<p>I want to talk about a wonderful experience of doing something together with someone — making dumplings with my mom. In my hometown, eating dumplings as the first meal of the New Year is a traditional custom, and it's something I truly enjoy.</p><p>Before the Spring Festival every year, my mom and I spend an entire day making dumplings together. We prepare a big batch and freeze them so we can enjoy them over the holiday period. I usually help her with mixing the filling and rolling out the dough. It's a simple but meaningful activity. While we work, we chat about all kinds of things — family news, my studies, and our plans for the new year.</p><p>What makes this experience so special is not just the delicious food we make, but the quality time we spend together. It's a tradition that brings us closer and creates beautiful memories. Making dumplings with my mom is one of my favorite things to do, and I hope we can keep this tradition going for many more years.</p>`,
+        translation: `<p>我想谈谈一次和别人一起做事的愉快经历——和妈妈一起包饺子。在我的家乡，新年第一餐吃饺子是传统习俗，也是我很喜欢的事情。</p><p>每年春节前，我和妈妈花一整天一起包饺子。我们包一大批，冻起来，这样假期里可以慢慢吃。我通常帮她拌馅和擀皮。这是一个简单但有意义的活动。我们边干活边聊各种事情——家庭新闻、我的学习、新年的计划。</p><p>这次经历之所以特别，不仅因为我们做的美食，还因为我们共度的美好时光。这是一个让我们的关系更紧密、创造美好回忆的传统。和妈妈包饺子是我最喜欢做的事之一，我希望这个传统能延续很多年。</p>`,
+        reuse: ['dumplings','first meal of the New Year','my mom and I','prepare the filling and roll out the dough']
+      }
+    ]
+  },
+  // 故事7: 耳机购买
+  {
+    id: 'story-earphone',
+    title: '🎧 故事7: 购买耳机的抉择',
+    topics: [
+      {
+        id: 't25',
+        title: '25. 电子产品故障',
+        tag: 'Object',
+        answer: `<p>I want to talk about a time when my electronic device broke — my earphones. I'm a very frugal person and usually buy affordable items from Pinduoduo, and I often manage to find good quality products at low prices. But one day, my earphones suddenly stopped working. They just wouldn't produce any sound, no matter what I tried.</p><p>At that time, a new model of earphones had just been released, and I really wanted to get them. They were exactly what I had been dreaming of. But the problem was that it was the end of the month, and I didn't have much money left from my living expenses. I had to make a difficult decision — whether to splurge on the earphones or wait until next month.</p><p>In the end, I decided to buy them, and I've never regretted it. Those earphones have been with me for a long time and have served me really well. Even though it was a tough choice, it turned out to be one of the best purchases I've ever made.</p>`,
+        translation: `<p>我想谈谈一次我的电子产品出故障的经历——我的耳机。我是一个很节俭的人，通常从拼多多买便宜的东西，而且经常能低价买到好质量的产品。但有一天，我的耳机突然没声音了，无论怎么试都不行。</p><p>那时正好有一款新耳机上市，我真的很想要。它们正是我梦寐以求的。但问题是月底了，我的生活费剩得不多。我不得不做一个艰难的决定——是花钱买耳机，还是等到下个月。</p><p>最后我决定买，而且从未后悔。那副耳机陪伴了我很久，表现非常好。虽然是个艰难的选择，但结果证明它是我做过的最好的购买之一。</p>`,
+        reuse: ['earphones','frugal person','Pinduoduo','difficult decision','never regretted it']
+      },
+      {
+        id: 't26',
+        title: '26. 想拥有的科技产品',
+        tag: 'Object',
+        answer: `<p>The tech product I've always wanted to own is a pair of high-quality wireless earphones. I'm a very frugal person who usually buys things from Pinduoduo at low prices, but I've always dreamed of getting a really good pair of earphones.</p><p>I remember when my old earphones broke, a new model had just been released and I was so eager to get them. They were sleek, had great sound quality, and looked really stylish. The only problem was that it was the end of the month and I didn't have enough money. I had to think carefully about whether to spend my limited budget on them.</p><p>Eventually, I decided to go for it, and I'm so glad I did. Those earphones have been with me ever since, and they've never let me down. They're perfect for listening to music, watching videos, and even for studying. They're definitely one of the best tech products I've ever owned, and I use them every single day.</p>`,
+        translation: `<p>我一直想拥有的科技产品是一副高品质的无线耳机。我是一个很节俭的人，通常从拼多多低价买东西，但我一直梦想有一副真正好的耳机。</p><p>我记得旧耳机坏了的时候，正好新款发布，我很想买。它们外观时尚、音质好、看起来很酷。唯一的问题是月底了，我没足够的钱。我不得不仔细考虑是否把有限的预算花在上面。</p><p>最后我决定买，而且很高兴我这么做了。那副耳机一直陪伴我，从未让我失望。它们非常适合听音乐、看视频，甚至学习。它们绝对是我拥有过的最好的科技产品之一，我每天都在用。</p>`,
+        reuse: ['earphones','frugal person','Pinduoduo','difficult decision','never regretted it']
+      },
+      {
+        id: 't27',
+        title: '27. 超预算的购买经历',
+        tag: 'Object',
+        answer: `<p>I want to talk about a time when I bought something that was over my budget. I'm usually a very careful spender — I buy most of my clothes and daily items from Pinduoduo and often find great bargains. But one day, my earphones broke, and at the same time, a new pair of earphones that I had been dreaming about was released.</p><p>The problem was that it was the end of the month, and my living expenses were running low. I hesitated for a long time because buying those earphones would definitely exceed my budget for the month. I kept thinking about whether it was worth it or not. In the end, I decided to go ahead and buy them because I really needed new earphones and I knew I'd regret it if I missed out.</p><p>It turned out to be a great decision. Those earphones have served me well for a long time, and I use them almost every day. Even though I spent more than I planned, it was completely worth it. This experience taught me that sometimes it's okay to treat yourself, as long as you make a thoughtful decision.</p>`,
+        translation: `<p>我想谈谈一次超预算购物的经历。我通常花钱很谨慎——大部分衣服和日用品从拼多多买，经常能淘到便宜货。但有一天，我的耳机坏了，同时我梦寐以求的新款耳机发布了。</p><p>问题是月底了，生活费所剩无几。我犹豫了很久，因为买那副耳机肯定会超支。我一直在想是否值得。最后我决定买，因为我真的需要新耳机，而且我知道错过了会后悔。</p><p>结果证明这是一个正确的决定。那副耳机陪伴了我很久，我几乎每天都在用。虽然花得比计划多，但完全值得。这次经历告诉我，只要深思熟虑，偶尔犒劳自己是可以的。</p>`,
+        reuse: ['earphones','frugal person','Pinduoduo','difficult decision','never regretted it']
+      },
+      {
+        id: 't32',
+        title: '32. 困难的决定',
+        tag: 'Event',
+        answer: `<p>I want to talk about a difficult decision I had to make — whether to buy a new pair of earphones. I'm usually a very frugal person and buy most of my things from Pinduoduo at low prices. But one day, my earphones broke, and at the same time, a new model that I had been dreaming about was released.</p><p>It was the end of the month, and I didn't have much money left. I kept going back and forth in my mind: should I wait until next month to buy them, or should I just go for it? I knew that if I didn't buy them then, they might go out of stock or I might lose the chance. It was a really tough choice because I'm not used to spending a lot of money on myself.</p><p>In the end, I decided to buy them. It was a bit risky financially, but I told myself that I deserved a good pair of earphones. Looking back, it was one of the best decisions I've ever made. Those earphones have served me well for years, and I've never once regretted that purchase.</p>`,
+        translation: `<p>我想谈谈一个我不得不做的艰难决定——是否买一副新耳机。我通常很节俭，大部分东西从拼多多低价买。但有一天，我的耳机坏了，同时我梦寐以求的新款发布了。</p><p>月底了，没剩多少钱。我反复纠结：是等下个月再买，还是现在就买？我知道如果当时不买，可能会缺货或错过机会。这真是个艰难的选择，因为我不习惯在自己身上花很多钱。</p><p>最后我决定买。财务上有点冒险，但我告诉自己值得拥有一副好耳机。回头看，那是我做过的最好的决定之一。那副耳机陪伴我多年，我从未后悔过。</p>`,
+        reuse: ['earphones','frugal person','Pinduoduo','difficult decision','never regretted it']
+      },
+      {
+        id: 't48',
+        title: '48. 做重要决定的时刻',
+        tag: 'Event',
+        answer: `<p>I want to talk about a moment when I had to make an important decision — whether to buy a new pair of earphones. I'm a very frugal person and usually buy things from Pinduoduo at low prices. But one day, my old earphones broke, and a new model that I really wanted was released.</p><p>It was at the end of the month, and my budget was tight. I spent a whole night thinking about it. Should I wait until next month, or should I just go for it? I weighed the pros and cons carefully. On one hand, I didn't want to overspend. On the other hand, I really needed new earphones and I knew this model was perfect for me.</p><p>In the end, I decided to buy them. It was a bit risky, but it turned out to be the right choice. Those earphones have been with me for years and have never let me down. This decision taught me that sometimes you have to trust your instincts and invest in things that truly matter to you.</p>`,
+        translation: `<p>我想谈谈一个我必须做重要决定的时刻——是否买一副新耳机。我是一个很节俭的人，通常从拼多多低价买东西。但有一天，旧耳机坏了，同时我真正想要的新款发布了。</p><p>月底了，预算紧张。我花了一整晚思考：是等到下个月，还是现在就买？我仔细权衡利弊。一方面我不想超支，另一方面我真的需要新耳机，而且我知道这款对我来说很完美。</p><p>最后我决定买。有点冒险，但结果证明是正确的选择。那副耳机陪伴我多年，从未让我失望。这个决定教会我，有时你必须相信直觉，投资于真正重要的东西。</p>`,
+        reuse: ['earphones','frugal person','Pinduoduo','difficult decision','never regretted it']
+      }
+    ]
+  },
+  // 故事8: 樊振东
+  {
+    id: 'story-fan',
+    title: '🏓 故事8: 樊振东与南京青奥',
+    topics: [
+      {
+        id: 't14',
+        title: '14. 想见的名人',
+        tag: 'Person',
+        answer: `<p>The celebrity I've always wanted to meet is Fan Zhendong, the table tennis champion. I first saw him play at the Nanjing Youth Olympic Games when I was still in primary school. I was lucky enough to get a ticket to the table tennis final from my aunt, and I watched him win the championship live. At that time, I didn't fully understand how significant it was, but I was really excited to see him play.</p><p>Years later, I came across some funny clips of him on Douyin. During the Tokyo Olympics, other athletes would always run into him at the restaurant, so they gave him the cute nickname "Xiao Pang" (Little Fatty). Those videos made me like him even more — not just because of his skill, but also because of his down-to-earth personality.</p><p>I'd love to meet him in person one day, not just to get an autograph, but to tell him how much his dedication and sportsmanship have inspired me. He's not only a great athlete but also a humble and likable person. Meeting him would be a dream come true for me.</p>`,
+        translation: `<p>我一直想见的名人是乒乓球冠军樊振东。我第一次看他比赛是在南京青奥会，那时我还在上小学。我很幸运从阿姨那里拿到了乒乓球决赛的门票，现场看他夺冠。当时我不太理解这有多重要，但能看他打球我很兴奋。</p><p>多年后，我在抖音上看到一些他的有趣视频。东京奥运会期间，其他运动员总在餐厅遇到他，于是给了他一个可爱的外号“小胖”。那些视频让我更喜欢他了——不仅因为他的技术，还因为他接地气的性格。</p><p>我很想有一天能见到他本人，不只是要签名，而是想告诉他，他的奉献和体育精神如何激励了我。他不仅是一位伟大的运动员，也是一个谦逊可爱的人。见到他将是我的梦想成真。</p>`,
+        reuse: ['Fan Zhendong','Nanjing Youth Olympic Games','lucky enough to get a ticket','inspired me']
+      },
+      {
+        id: 't33',
+        title: '33. 现场体育比赛',
+        tag: 'Event',
+        answer: `<p>I want to talk about a live sports event I attended — the table tennis final at the Nanjing Youth Olympic Games. I was still in primary school at that time, and the whole city of Nanjing was covered with advertisements and news about the Youth Olympics. Everyone was talking about the importance of sports and physical activity.</p><p>I was lucky enough to get a ticket to the table tennis final from my aunt. I had always wanted to see Fan Zhendong play, and to my great fortune, I watched him win the championship live that day. At that time, I didn't fully understand how big of a deal it was, but I remember being really excited and cheering with the crowd.</p><p>Years later, I came across some funny clips of Fan Zhendong on Douyin. During the Tokyo Olympics, other athletes always ran into him at the restaurant, so they gave him the cute nickname "Xiao Pang" (Little Fatty). That made me appreciate the moment even more. It's a memory I'll always treasure.</p>`,
+        translation: `<p>我想谈谈我参加的一场现场体育比赛——南京青奥会的乒乓球决赛。那时我还在上小学，整个南京城都覆盖着青奥会的广告和新闻。每个人都在谈论运动和体育锻炼的重要性。</p><p>我很幸运从阿姨那里拿到了乒乓球决赛的门票。我一直想看樊振东打球，很幸运那天我现场看他夺冠。当时我不太理解这有多重要，但我记得自己很兴奋，和观众一起欢呼。</p><p>多年后，我在抖音上看到一些樊振东的有趣视频。东京奥运会期间，其他运动员总在餐厅遇到他，于是给了他一个可爱的外号“小胖”。这让我更加珍惜那个时刻。这是一段我永远珍藏的记忆。</p>`,
+        reuse: ['Nanjing Youth Olympic Games','table tennis final','Fan Zhendong','lucky enough to get a ticket']
+      },
+      {
+        id: 't34',
+        title: '34. 当地新闻',
+        tag: 'Event',
+        answer: `<p>A piece of local news that I still remember clearly is the Nanjing Youth Olympic Games that were held in my hometown. At that time, I was still a primary school student, but the whole city was buzzing with excitement. There were advertisements and news reports everywhere, all promoting the benefits of sports and a healthy lifestyle.</p><p>I remember seeing huge banners on the streets, and everyone was talking about the games. It felt like the entire city was united in celebrating this event. I was fortunate enough to get a ticket to the table tennis final from my aunt, and I watched Fan Zhendong win the championship live. It was such an exciting experience for me as a child.</p><p>Later, when I got older, I realized how significant the Youth Olympics were for our city. It brought people together, promoted sports, and put Nanjing on the world map. That local news — the Olympic Games — left a lasting impression on me and made me proud of my hometown.</p>`,
+        translation: `<p>我记忆犹新的一条当地新闻是在我家乡举办的南京青奥会。那时我还是个小学生，但整个城市都充满了 excitement。到处都是广告和新闻报道，都在宣传运动和健康生活方式的好处。</p><p>我记得街上挂着巨大的横幅，每个人都在谈论比赛。感觉整个城市都在共同庆祝这个盛事。我很幸运从阿姨那里拿到了乒乓球决赛的门票，现场看了樊振东夺冠。那对我来说是一次非常激动人心的经历。</p><p>后来长大了，我意识到青奥会对我们城市的意义。它让人们团结起来，推广了体育，也让南京登上了世界舞台。那条新闻——奥运会——给我留下了深刻的印象，让我为家乡感到骄傲。</p>`,
+        reuse: ['Nanjing Youth Olympic Games','primary school','Fan Zhendong','proud of my hometown']
+      },
+      {
+        id: 't35',
+        title: '35. 社媒有趣视频',
+        tag: 'Event',
+        answer: `<p>I want to talk about some interesting videos I saw on social media — funny clips of Fan Zhendong, the table tennis champion. I first watched him play at the Nanjing Youth Olympic Games when I was in primary school, but it wasn't until years later that I came across these funny videos on Douyin.</p><p>During the Tokyo Olympics, many athletes shared stories about always running into Fan Zhendong at the restaurant. They gave him the cute nickname "Xiao Pang" (Little Fatty), which is so endearing. The videos showed him eating, chatting, and being his down-to-earth self. It was so different from his intense and focused image on the court.</p><p>These videos made me like him even more. He's not only a world-class athlete but also a humble and relatable person. The clips were funny and heartwarming, and they showed a side of him that we don't usually see. I really enjoyed watching them, and they brought back fond memories of watching him play live in Nanjing.</p>`,
+        translation: `<p>我想谈谈我在社交媒体上看到的一些有趣视频——乒乓球冠军樊振东的搞笑片段。我第一次看他比赛是在南京青奥会，那时我还在小学，但多年后我才在抖音上看到这些有趣的视频。</p><p>东京奥运会期间，许多运动员分享了他们在餐厅总遇到樊振东的故事。他们给了他一个可爱的外号“小胖”，非常讨人喜欢。视频里他在吃饭、聊天、做真实的自己，和赛场上专注的形象完全不同。</p><p>这些视频让我更喜欢他了。他不仅是一位世界级运动员，也是一个谦逊平易近人的人。这些片段有趣又暖心，展现了我们通常看不到的一面。我很喜欢看，也勾起了我在南京看他现场比赛的回忆。</p>`,
+        reuse: ['Fan Zhendong','Xiao Pang','Douyin','Nanjing Youth Olympic Games']
+      }
+    ]
+  },
+  // 故事9: 社区小孩
+  {
+    id: 'story-kid',
+    title: '🎨 故事9: 社区暑期托班的小孩',
+    topics: [
+      {
+        id: 't36',
+        title: '36. 给别人建议',
+        tag: 'Event',
+        answer: `<p>I want to talk about a time when I gave advice to someone — a little boy at a community summer care program I volunteered at. There were many children in the class, but one boy in particular caught my attention. He was very quiet and seemed to have no presence. He always waited for his grandparents to pick him up, long after other kids had left.</p><p>One day, during break, I saw him drawing a picture of a forest. I realized he loved painting. There was a competition coming up with the theme "Family," and I encouraged him to participate. But at first, he refused. He told me he wasn't good at drawing and didn't know how to paint. I could see he lacked confidence.</p><p>I advised him to use his imagination — to picture what his dream parents would look like. I told him that art is about expressing feelings, not about being perfect. He listened to my advice, and to my surprise, he ended up winning an award in the competition. It was such a rewarding experience to see him gain confidence through my encouragement.</p>`,
+        translation: `<p>我想谈谈一次我给他人建议的经历——在我志愿服务的社区暑期托班里的一个小男孩。班上有很多孩子，但有一个男孩特别引起了我的注意。他非常安静，似乎没什么存在感。他总是等其他孩子都走了，等他的祖父母来接他。</p><p>有一天课间，我看到他在画一幅森林的画。我意识到他喜欢画画。当时有个主题为“家庭”的比赛快到了，我鼓励他参加。但他一开始拒绝了。他说自己画得不好，不知道该画什么。我看得出他缺乏自信。</p><p>我建议他发挥想象力——想象他梦想中的父母是什么样子。我告诉他艺术是表达情感，不是追求完美。他听了我的建议，令我惊讶的是，他最后在比赛中得了奖。看到他通过我的鼓励获得自信，这是一次非常有意义的经历。</p>`,
+        reuse: ['community summer care program','little boy','drawing','encouraged him','use his imagination']
+      },
+      {
+        id: 't37',
+        title: '37. 鼓励别人做不愿意做的事',
+        tag: 'Event',
+        answer: `<p>I want to talk about a time when I encouraged someone to do something they didn't want to do. I was volunteering at a community summer care program, and there was a quiet little boy who always seemed shy and withdrawn. He loved to draw, but he was very insecure about his talent.</p><p>When I found out about a painting competition with the theme "Family," I encouraged him to enter. He refused at first, saying that his drawings were not good enough and that he didn't know what to paint. I could tell he was afraid of failure. So I told him to imagine what his dream family would look like and to just draw whatever came to his heart. I reminded him that art is personal and there's no right or wrong.</p><p>He finally agreed to give it a try, and I helped him brainstorm ideas. In the end, he submitted a beautiful drawing and actually won a prize. Seeing his face light up with pride and joy was one of the most fulfilling moments of my life. I learned that sometimes all someone needs is a little encouragement to discover their own potential.</p>`,
+        translation: `<p>我想谈谈一次我鼓励别人做他们不愿意做的事的经历。我在社区暑期托班做志愿者，那里有一个安静的小男孩，总是害羞内向。他喜欢画画，但对才能很不自信。</p><p>当我发现有个主题为“家庭”的绘画比赛时，我鼓励他参加。他一开始拒绝，说自己的画不够好，不知道画什么。我看得出他害怕失败。所以我让他想象梦想中的家庭是什么样，画出心里想的就好。我提醒他艺术是个人的，没有对错。</p><p>他终于同意试一试，我帮他一起想创意。最后他提交了一幅漂亮的画，真的得了奖。看到他脸上自豪和喜悦的光芒，是我生命中最充实的时刻之一。我明白了有时一个人只需要一点鼓励就能发现自己的潜力。</p>`,
+        reuse: ['community summer care program','little boy','encouraged him','use his imagination']
+      },
+      {
+        id: 't38',
+        title: '38. 发挥想象力的时刻',
+        tag: 'Event',
+        answer: `<p>I want to share a moment when I encouraged someone to use their imagination — a little boy at a community summer care program. He was a very quiet child who loved to draw but lacked confidence in his ability. One day, I saw him drawing a forest, and I could see that he had a vivid imagination.</p><p>When I told him about a painting competition with the theme "Family," he hesitated. He said he didn't know what to draw and that his pictures were never good enough. I told him to close his eyes and imagine what his ideal family would look like — what they would do together, how they would make him feel. I encouraged him to paint that image, no matter how imperfect it seemed.</p><p>He took my advice and created a beautiful, heartfelt painting. It turned out to be full of color and emotion, and it won a prize in the competition. This experience reminded me how powerful imagination can be, and how important it is to trust your creative instincts. It was a beautiful moment for both of us.</p>`,
+        translation: `<p>我想分享一个我鼓励别人发挥想象力的时刻——社区暑期托班的一个小男孩。他非常安静，喜欢画画但对能力不自信。有一天我看到他在画森林，能看出他有丰富的想象力。</p><p>当我告诉他有个主题为“家庭”的绘画比赛时，他犹豫了。他说不知道画什么，总觉得画得不够好。我让他闭上眼睛想象理想中的家庭是什么样——他们会一起做什么，会让他有什么感受。我鼓励他画出那个画面，无论看起来多不完美。</p><p>他接受了我的建议，创作了一幅美丽、真诚的画。它充满了色彩和情感，在比赛中得了奖。这次经历提醒我想象力有多强大，以及相信自己的创意直觉有多重要。这对我们俩来说都是美好的时刻。</p>`,
+        reuse: ['community summer care program','little boy','use his imagination','won a prize']
+      },
+      {
+        id: 't39',
+        title: '39. 喜欢画画的小孩',
+        tag: 'Event',
+        answer: `<p>I'd like to talk about a little boy I met at a community summer care program who absolutely loved to draw. He was a quiet child, often waiting for his grandparents to pick him up while other kids had already left. He didn't talk much, and he seemed to have no presence in the classroom.</p><p>One day during break, I noticed him drawing a forest. The details in his drawing were amazing — the trees, the animals, the colors — it was full of life. I realized that drawing was his way of expressing himself. When I told him about an upcoming painting competition, he was hesitant at first, but I encouraged him to participate.</p><p>I suggested that he use his imagination to draw his dream family, and he eventually agreed. He created a beautiful piece that won a prize in the competition. Seeing him smile and gain confidence was incredibly rewarding. That little boy taught me that every child has a unique talent, and sometimes they just need someone to believe in them.</p>`,
+        translation: `<p>我想谈谈我在社区暑期托班遇到的一个特别喜欢画画的小男孩。他是个安静的孩子，经常等其他孩子都走了，等祖父母来接。他话不多，在班上似乎没什么存在感。</p><p>有一天课间，我注意到他在画森林。画的细节很惊人——树、动物、色彩——充满生机。我意识到画画是他表达自己的方式。当我告诉他有个绘画比赛时，他一开始犹豫，但我鼓励他参加。</p><p>我建议他发挥想象力画梦想中的家庭，他最后同意了。他创作了一幅美丽的作品，在比赛中得了奖。看到他微笑和获得自信，真的很有成就感。那个小男孩教会我每个孩子都有独特的天赋，有时他们只需要有人相信他们。</p>`,
+        reuse: ['community summer care program','little boy','drawing','encouraged him','won a prize']
+      }
+    ]
+  },
+  // 故事10: 实习
+  {
+    id: 'story-intern',
+    title: '💼 故事10: 实习经历',
+    topics: [
+      {
+        id: 't40',
+        title: '40. 无聊的地方',
+        tag: 'Event',
+        answer: `<p>I want to talk about a place that I found incredibly boring — the office where I did my internship. Before I started working, I always imagined that a perfect job would be sitting in a tall building, holding a laptop, talking on the phone, and communicating with colleagues. It looked so glamorous on TV.</p><p>But the reality was quite different. I worked as a marketing intern, and my job involved dealing with clients and other companies all day. I had to keep a smile on my face at all times, even when I didn't feel like it. The work itself was repetitive and dull, and the office environment was not as exciting as I had imagined. It was honestly one of the most boring places I've ever been to.</p><p>However, despite the boredom, I did learn a lot from that experience. Most importantly, I learned to be confident. My mentor told me that if you don't believe in yourself, nobody else will. That lesson has stayed with me. So even though the place was boring, the experience was valuable.</p>`,
+        translation: `<p>我想谈谈一个我觉得非常无聊的地方——我实习的办公室。在开始工作前，我总想象完美的工作是坐在高楼里，拿着笔记本电脑，打电话和同事沟通。电视上看起来很光鲜。</p><p>但现实完全不同。我是市场部实习生，工作就是整天应对客户和其他公司。我不得不随时保持微笑，即使心里并不想笑。工作本身重复枯燥，办公室环境也没我想象的那么刺激。老实说，它是我去过的最无聊的地方之一。</p><p>然而，尽管无聊，我从那次经历中学到了很多。最重要的是，我学会了自信。我的导师告诉我，如果你不相信自己，别人也不会相信你。那个教训一直伴随着我。所以即使地方无聊，经历还是有价值的。</p>`,
+        reuse: ['internship','marketing intern','deal with clients','learned to be confident']
+      },
+      {
+        id: 't41',
+        title: '41. 微笑的场合',
+        tag: 'Event',
+        answer: `<p>I want to talk about a situation where I had to smile even when I didn't feel like it — during my internship. I worked as a marketing intern, and a big part of my job was dealing with clients and other companies. I had to maintain a positive and professional attitude at all times, even when I was tired or stressed.</p><p>There were many days when I had to put on a smile for clients, even though I wasn't feeling great inside. It was exhausting sometimes, but I realized that in the business world, a smile is a form of professionalism. It's not about being fake — it's about showing respect and building trust with the people you work with.</p><p>My mentor once told me that confidence is key, and a sincere smile can make a huge difference. That piece of advice really stuck with me. Now I understand that sometimes you have to smile to put others at ease, and it can actually make you feel better too. It's a small but important lesson I learned during that internship.</p>`,
+        translation: `<p>我想谈谈一次即使我不情愿也要微笑的场合——实习期间。我是市场部实习生，工作很大一部分是与客户和其他公司打交道。我必须在任何时候保持积极和专业的态度，即使累了或有压力。</p><p>有很多天我不得不对客户露出微笑，即使内心并不愉快。有时候很累，但我意识到在商业世界，微笑是一种专业素养。这不是虚伪——而是表达尊重，与你共事的人建立信任。</p><p>我的导师曾告诉我自信是关键，真诚的微笑能产生很大影响。这个建议一直留在我心里。现在我明白了有时你必须微笑让别人感到舒适，这也能让你自己感觉更好。这是我实习中学到的虽小但重要的一课。</p>`,
+        reuse: ['internship','marketing intern','deal with clients','learned to be confident']
+      },
+      {
+        id: 't42',
+        title: '42. 完美的工作',
+        tag: 'Event',
+        answer: `<p>I used to think that a perfect job looked like something from TV — sitting in a tall building, holding a laptop, talking on the phone, and communicating with colleagues in a dynamic environment. It seemed so exciting and glamorous. But my perspective changed after my internship.</p><p>I worked as a marketing intern, and my actual experience was far from what I had imagined. I spent most of my time dealing with clients and other companies, and I had to constantly keep a smile on my face. The work was often repetitive and stressful. It felt like the most boring job in the world at times. I realized that the "perfect job" I had seen on TV was just an idealized version of reality.</p><p>However, that internship taught me valuable lessons. I learned to be confident and to handle pressure. My mentor told me that confidence is the key to earning others' trust. Even though the job wasn't perfect, the skills I gained were priceless. Now I know that perfection is not about the job itself, but about what you learn from it.</p>`,
+        translation: `<p>我以前总认为完美的工作就像电视里那样——坐在高楼里，拿着笔记本电脑，打电话，和同事在充满活力的环境中沟通。看起来那么令人兴奋和光鲜。但实习后我的看法改变了。</p><p>我作为市场部实习生，实际经历和想象大相径庭。我大部分时间都在应对客户和其他公司，不得不始终保持微笑。工作常常重复且有压力。有时感觉是世界上最无聊的工作。我意识到电视里的“完美工作”只是现实的理想化版本。</p><p>然而，那次实习教给了我宝贵的经验。我学会了自信和处理压力。我的导师告诉我自信是赢得他人信任的关键。尽管工作不完美，但我获得的技能是无价的。现在我知道完美不在于工作本身，而在于你从中学到什么。</p>`,
+        reuse: ['internship','marketing intern','deal with clients','learned to be confident']
+      },
+      {
+        id: 't43',
+        title: '43. 校外学到技能的人',
+        tag: 'Event',
+        answer: `<p>I want to talk about a skill I learned outside of school during my internship. I worked as a marketing intern, and the most important thing I learned was how to be confident. Before this experience, I was quite shy and often doubted my abilities. But working in a professional environment pushed me out of my comfort zone.</p><p>Every day, I had to interact with clients and other companies. I had to present ideas, answer questions, and keep a professional attitude even under pressure. At first, it was really challenging. But over time, I became more comfortable. My mentor told me that confidence is not something you're born with — it's something you build through practice. She said that if you don't believe in yourself, others won't believe in you either.</p><p>That advice changed my mindset. Now I approach new challenges with more self-assurance. I'm grateful for that internship experience because it taught me a skill that no classroom could have provided. It's something I'll carry with me for the rest of my life.</p>`,
+        translation: `<p>我想谈谈实习期间在校外学到的一项技能。我是市场部实习生，学到最重要的是如何变得自信。在此之前，我很害羞，经常怀疑自己的能力。但在专业环境中工作把我推向了舒适区之外。</p><p>每天我都要与客户和其他公司互动。我要提出想法、回答问题，在压力下保持专业态度。一开始真的很有挑战性。但随着时间的推移，我变得更自在了。我的导师告诉我自信不是天生的——是通过练习建立的。她说如果你不相信自己，别人也不会相信你。</p><p>那个建议改变了我的心态。现在我以更自信的态度迎接新挑战。我感激那次实习经历，因为它教会了我课堂无法提供的技能。这将是我一生受用的东西。</p>`,
+        reuse: ['internship','marketing intern','learned to be confident','my mentor told me']
+      },
+      {
+        id: 't44',
+        title: '44. 外国短期工作',
+        tag: 'Event',
+        answer: `<p>Although I haven't worked abroad myself, I had a taste of international work culture during my internship at a foreign company. I worked as a marketing intern, and my colleagues came from different countries. It was really interesting to communicate with them and learn about their cultures.</p><p>I often exchanged ideas with my foreign colleagues during meetings and coffee breaks. They shared stories about their home countries, and I found it fascinating to hear about their different ways of working and living. They also taught me a lot about cross-cultural communication. I realized that working in an international environment can be both challenging and rewarding.</p><p>This experience made me want to work abroad in the future. I think living and working in a different country would be an incredible opportunity to grow both personally and professionally. Even though I haven't had a foreign short-term job yet, this internship gave me a glimpse of what it could be like, and I'm really looking forward to making it happen one day.</p>`,
+        translation: `<p>虽然我自己没有在国外工作过，但我在一家外企实习时体验了国际工作文化。我是市场部实习生，同事们来自不同国家。和他们交流、了解他们的文化真的很有趣。</p><p>我经常在会议和咖啡时间与外国同事交流想法。他们分享自己国家的故事，我觉得了解他们不同的工作和生活方式很吸引人。他们还教了我很多关于跨文化交流的知识。我意识到在国际环境中工作既充满挑战也有回报。</p><p>这次经历让我想将来去国外工作。我觉得在不同国家生活和工作会是个人和职业成长的绝佳机会。虽然我还没有过海外短期工作，但这次实习让我窥见了它的样子，我很期待有一天能实现。</p>`,
+        reuse: ['internship','foreign company','colleagues from different countries','work abroad']
+      }
+    ]
+  },
+  // 故事11: YouTube
+  {
+    id: 'story-youtube',
+    title: '📺 故事11: YouTube与ASMR',
+    topics: [
+      {
+        id: 't28',
+        title: '28. 常用的软件',
+        tag: 'Object',
+        answer: `<p>The software I use most often is YouTube. I think it's a lot like Bilibili but with even more content. I can find videos on almost any topic I'm interested in — from travel vlogs to language learning to comedy sketches.</p><p>When I want to practice my listening skills, I watch English vlogs and documentaries. It's a great way to improve my language ability while being entertained. And when I have trouble sleeping, I listen to ASMR videos, especially those by a creator named Shi Li. Her channel is my favorite — her videos are so soothing and help me relax and fall asleep quickly.</p><p>YouTube has become an essential part of my daily routine. Whether I'm learning, relaxing, or just killing time, it's my go-to platform. I really appreciate how diverse and accessible the content is, and I can't imagine my life without it.</p>`,
+        translation: `<p>我最常用的软件是YouTube。我觉得它很像Bilibili，但内容更丰富。我能找到几乎所有我感兴趣的视频——从旅行vlog到语言学习到喜剧小品。</p><p>当我想练习听力时，我会看英语vlog和纪录片。这是在娱乐的同时提高语言能力的好方法。当我失眠时，我会听ASMR视频，尤其是一位叫施礼的创作者。她的频道是我的最爱——她的视频非常舒缓，帮我放松并快速入睡。</p><p>YouTube已经成为我日常生活中的必备部分。无论是学习、放松还是消磨时间，它都是我的首选平台。我很欣赏内容的多样性和易获取性，无法想象没有它的生活。</p>`,
+        reuse: ['YouTube','practice my listening skills','Shi Li','relax and fall asleep quickly']
+      },
+      {
+        id: 't31',
+        title: '31. 喜欢看的网络节目',
+        tag: 'Object',
+        answer: `<p>My favorite online show is the ASMR series by a creator named Shi Li, which I watch on YouTube. I came across her channel a while ago when I was having trouble sleeping. Her videos are incredibly calming and soothing. She uses gentle sounds and whispers to help people relax and fall asleep.</p><p>Her channel has become my go-to for nighttime relaxation. I usually watch her videos before bed, and they help me unwind after a long day. The combination of soft sounds, slow movements, and peaceful visuals creates a really meditative experience. I especially love her rain and nature-themed videos.</p><p>I think what I like most about her show is that it's simple, authentic, and genuinely helpful. It's not just entertainment — it actually improves my quality of life by helping me sleep better. I'm really grateful for her content, and I would recommend it to anyone who struggles with sleep or just wants to relax.</p>`,
+        translation: `<p>我最喜欢的网络节目是创作者施礼的ASMR系列，我在YouTube上观看。我是在失眠时偶然发现她的频道的。她的视频非常平静舒缓。她用轻柔的声音和耳语帮助人们放松和入睡。</p><p>她的频道已经成为我夜间放松的首选。我通常睡前看她的视频，帮助我缓解一天的疲劳。柔和的声音、缓慢的动作和宁静的画面相结合，创造了一种冥想的体验。我特别喜欢她的雨和自然主题的视频。</p><p>我觉得我最喜欢她节目的是它简单、真实、真正有帮助。它不只是娱乐——它通过改善睡眠提高了我的生活质量。我真的很感激她的内容，我会推荐给任何有睡眠问题或只是想放松的人。</p>`,
+        reuse: ['ASMR','Shi Li','YouTube','relax and fall asleep']
+      }
+    ]
+  },
+  // 故事12: 小王子
+  {
+    id: 'story-littleprince',
+    title: '🌟 故事12: 《小王子》',
+    topics: [
+      {
+        id: 't29',
+        title: '29. 喜欢的电影',
+        tag: 'Object',
+        answer: `<p>My favorite movie is The Little Prince, or Le Petit Prince. I first read the book when I was very young, and I also watched the animated film later. At that time, I didn't fully understand the story's deeper meaning. It seemed like a simple children's tale about a boy from another planet.</p><p>But as I grew older, I began to understand the real message behind the story — especially the relationship between the little prince and the fox. The fox says that "what is essential is invisible to the eye," and that once you form a bond with someone, you become responsible for them forever. That idea really touched me. The movie beautifully shows that when people connect with each other, they must accept all the joy, pain, and emotions that come with that connection.</p><p>Every time I watch The Little Prince, I discover something new. It's a film that grows with you, and it reminds me of the importance of love, friendship, and seeing the world with a child's heart. That's why it will always be my favorite movie.</p>`,
+        translation: `<p>我最喜欢的电影是《小王子》。我很小的时候就读过这本书，后来也看了动画电影。那时我不太理解故事的深层含义，只觉得是一个关于外星男孩的简单童话。</p><p>但随着年龄增长，我开始理解故事背后的真正信息——尤其是小王子和狐狸的关系。狐狸说“真正重要的东西用眼睛是看不见的”，而且一旦你与某人建立了联系，你就永远对他们负有责任。这个想法真的触动了我。电影优美地展示了当人们彼此连接时，他们必须接受随之而来的所有快乐、痛苦和情感。</p><p>每次看《小王子》，我都有新的发现。这是一部与你一起成长的电影，它提醒我爱、友谊和用童心看待世界的重要性。这就是为什么它永远是我最喜欢的电影。</p>`,
+        reuse: ['The Little Prince','read the book when I was young','grew older, understood the meaning','beautifully shows']
+      },
+      {
+        id: 't30',
+        title: '30. 动物故事',
+        tag: 'Object',
+        answer: `<p>I'd like to share an animal story that has always stayed with me — the story of the fox from The Little Prince. I first read this book when I was a child, and at that time, I thought it was just a simple fairy tale. But as I grew older, I began to understand the deeper meaning behind the fox's words.</p><p>The fox teaches the little prince that "what is essential is invisible to the eye" and that "you become responsible, forever, for what you have tamed." The fox asks the little prince to tame him, which means to form a bond with him. Once that bond is formed, they become special to each other. The fox explains that the time and effort you invest in someone makes them unique and irreplaceable.</p><p>This story has taught me a lot about relationships and connections. It reminds me that true love and friendship require patience, care, and responsibility. Whenever I think of the fox, I'm reminded to cherish the people I care about and to appreciate the invisible bonds that make life meaningful.</p>`,
+        translation: `<p>我想分享一个一直留在我心中的动物故事——《小王子》中狐狸的故事。我小时候第一次读这本书，当时觉得只是个简单的童话。但随着年龄增长，我开始理解狐狸话语背后的深层含义。</p><p>狐狸教小王子“真正重要的东西用眼睛是看不见的”，并且“你永远对你驯服的东西负有责任”。狐狸请求小王子驯服他，这意味着与他建立联系。一旦建立了联系，他们就对彼此变得特殊。狐狸解释说，你投入在某个人身上的时间和精力使他们变得独特且不可替代。</p><p>这个故事教会了我很多关于关系和联系的事情。它提醒我真正的爱和友谊需要耐心、关心和责任。每当我想起狐狸，我就会想起要珍惜我在乎的人，并感激那些让生活有意义的美好无形纽带。</p>`,
+        reuse: ['The Little Prince','the fox','read the book when I was young','grew older, understood the meaning']
+      }
+    ]
+  },
+  // 故事13: 讨厌的亲戚家
+  {
+    id: 'story-aunt',
+    title: '🏠 故事13: 令人不快的亲戚家',
+    topics: [
+      {
+        id: 't22',
+        title: '22. 去过但不喜欢的别人的家',
+        tag: 'Place',
+        answer: `<p>I want to talk about a relative's house that I really didn't enjoy visiting — my aunt's place. When I was a child, I used to dread the Spring Festival because it meant visiting relatives I barely saw during the year. Among them, my aunt was the one I liked the least.</p><p>She's quite wealthy and has a big, fancy house, but I never felt comfortable there. The main reason is that she's very competitive and materialistic. She has a daughter who learned piano from a young age, and every time we visited, she would make her daughter perform for the family. It always felt forced and awkward, especially because she would then compare us two kids. I always felt pressured and uncomfortable.</p><p>The atmosphere in her house was just too formal and judgmental for me. I much preferred visiting other relatives who were more warm and relaxed. Even though her house was big and luxurious, I never felt at home there. That's why it's one of the places I dislike visiting the most.</p>`,
+        translation: `<p>我想谈谈一个我真的不喜欢去的亲戚家——我姑姑家。小时候我很怕过年，因为要去看望一年见不了几次的亲戚。其中，我最不喜欢的就是我姑姑。</p><p>她相当有钱，房子又大又漂亮，但我在那里从不自在。主要原因是她非常好胜和物质。她有一个从小弹钢琴的女儿，每次我们去，她都会让女儿为全家表演。总感觉被迫和尴尬，尤其是她还会拿我们两个孩子比较。我总觉得有压力和不适。</p><p>她家的气氛对我来说太正式和挑剔了。我更喜欢去其他更温暖、更随和的亲戚家。即使她家又大又豪华，我从没有家的感觉。所以这是我最不喜欢去的地方之一。</p>`,
+        reuse: ['my aunt\'s place','Spring Festival','wealthy and materialistic','forced and awkward']
+      },
+      {
+        id: 't49',
+        title: '49. 禁用手机的场合',
+        tag: 'Event',
+        answer: `<p>I want to talk about a situation where I really wanted to use my phone but wasn't allowed to — visiting my aunt's house during the Spring Festival. When I was a child, I used to dread these visits because they were so formal and uncomfortable.</p><p>My aunt is quite wealthy and materialistic, and she has a big, fancy house. But the atmosphere there was always tense. She would make her daughter, who learned piano from a young age, perform for the family. And then she would compare us two kids, which made me feel really awkward and pressured. I remember wishing I could just hide behind my phone and escape the situation, but of course, that wasn't allowed or appropriate.</p><p>I felt like I had to sit there, smile, and pretend everything was fine. It was one of those occasions where using a phone would have been a welcome distraction, but it would have been considered rude. Those visits were always a test of patience for me, and I'm glad I don't have to go through them as often now.</p>`,
+        translation: `<p>我想谈谈一个我很想用手机但不被允许的场合——春节去姑姑家。小时候我很害怕这些拜访，因为太正式和不舒服。</p><p>我姑姑很有钱，房子又大又漂亮，但那里的气氛总是很紧张。她会让她从小弹钢琴的女儿为全家表演。然后她会比较我们两个孩子，这让我很尴尬和压力大。我记得希望能躲在手机后面逃避，但当然，那不被允许也不合适。</p><p>我觉得自己必须坐在那里，微笑，假装一切很好。那是一个用手机能分散注意力的场合，但会被视为无礼。那些拜访总是对我耐心的考验，我很高兴现在不用那么频繁经历了。</p>`,
+        reuse: ['my aunt\'s house','Spring Festival','wealthy and materialistic','awkward and pressured']
+      },
+      {
+        id: 't50',
+        title: '50. 不喜欢的音乐场合',
+        tag: 'Event',
+        answer: `<p>I want to talk about a musical occasion that I really didn't enjoy — listening to my cousin play the piano at my aunt's house during the Spring Festival. My cousin started learning piano at a very young age, and my aunt was extremely proud of her. Every time we visited, my aunt would make her daughter perform for the whole family.</p><p>The problem was that it always felt forced and awkward. My aunt would brag about my cousin's skills and then compare us two kids, which made me feel really uncomfortable. The music itself was fine, but the atmosphere was so competitive and stressful that I couldn't enjoy it at all. I felt like I was being judged, and I just wanted the performance to end.</p><p>Those occasions made me realize that music should be about joy and expression, not about showing off or competing. I much prefer listening to music in a relaxed setting where everyone can just enjoy it without any pressure. That's why I never liked those piano performances at my aunt's house.</p>`,
+        translation: `<p>我想谈谈一次我真的不喜欢的音乐场合——春节在姑姑家听表妹弹钢琴。表妹很小就开始学钢琴，姑姑非常以她为傲。每次我们去，姑姑都会让女儿给全家表演。</p><p>问题在于总是感觉很强迫和尴尬。姑姑会炫耀表妹的技巧，然后比较我们两个孩子，这让我很不舒服。音乐本身还可以，但气氛太竞争和有压力，我完全无法享受。我感觉自己一直被评判，只希望表演快点结束。</p><p>那些场合让我意识到音乐应该关乎快乐和表达，而不是炫耀或竞争。我更喜欢在轻松的环境下听音乐，每个人都能无压力地享受。这就是为什么我从来不喜欢姑姑家的钢琴表演。</p>`,
+        reuse: ['my aunt\'s house','Spring Festival','piano','forced and awkward']
+      }
+    ]
+  }
+];
+
+// ========== 渲染逻辑 ==========
+let currentFilter = 'all';
+let searchQuery = '';
+let favorites = JSON.parse(localStorage.getItem('ielts_favorites')) || {};
+let theme = localStorage.getItem('ielts_theme') || 'light';
+let showTranslation = localStorage.getItem('ielts_translation') === 'true' ? true : false;
+
+function render() {
+    const container = document.getElementById('storiesContainer');
+    container.innerHTML = '';
+    let totalTopics = 0, shownTopics = 0;
+    storiesData.forEach(story => {
+        let filteredTopics = story.topics.filter(t => {
+            const matchTag = currentFilter === 'all' || t.tag === currentFilter;
+            const matchSearch = t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                t.answer.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                story.title.toLowerCase().includes(searchQuery.toLowerCase());
+            return matchTag && matchSearch;
+        });
+        if (filteredTopics.length === 0) return;
+        shownTopics += filteredTopics.length;
+        totalTopics += story.topics.length;
+        const group = document.createElement('div');
+        group.className = 'story-group';
+        group.id = story.id;
+        group.innerHTML = `<div class="story-title-main">${story.title}</div>`;
+        filteredTopics.forEach(t => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.id = t.id;
+            const isFav = favorites[t.id] || false;
+            const transClass = showTranslation ? 'show' : '';
+            card.innerHTML = `
+                <div class="card-header">
+                    <span class="topic-name">${t.title}</span>
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                        <span class="tag">${t.tag}</span>
+                        <div class="card-actions">
+                            <button class="fav-btn" data-id="${t.id}" style="color:${isFav ? '#f5a623' : 'inherit'}; opacity:${isFav ? 1 : 0.6};">⭐</button>
+                            <button class="copy-btn" data-answer="${encodeURIComponent(t.answer.replace(/<[^>]*>/g,'').trim())}">📋</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="answer">${t.answer}</div>
+                ${t.translation ? `<div class="translation ${transClass}"><span class="label">🇨🇳 中文翻译：</span>${t.translation}</div>` : ''}
+                ${t.reuse ? `<div class="reuse"><strong>♻️ 复用</strong> ${t.reuse.map(r => `<span>${r}</span>`).join(' ')}</div>` : ''}
+            `;
+            group.appendChild(card);
+        });
+        container.appendChild(group);
+    });
+    const progressPct = totalTopics > 0 ? Math.round((shownTopics / totalTopics) * 100) : 0;
+    document.getElementById('progressInfo').textContent = `进度: ${progressPct}% (${shownTopics}/${totalTopics})`;
+    buildSidebar();
+    attachCardEvents();
+    const savedScroll = localStorage.getItem('ielts_scroll');
+    if (savedScroll) {
+        document.getElementById('mainContent').scrollTop = parseInt(savedScroll);
+    }
+}
+
+function buildSidebar() {
+    const list = document.getElementById('storyList');
+    list.innerHTML = '';
+    storiesData.forEach(story => {
+        const item = document.createElement('div');
+        item.className = 'story-item';
+        const titleDiv = document.createElement('div');
+        titleDiv.className = 'story-title';
+        const count = story.topics.length;
+        titleDiv.innerHTML = `<span>${story.title}</span><span class="badge">${count}</span>`;
+        titleDiv.onclick = () => {
+            const list = titleDiv.nextElementSibling;
+            list.classList.toggle('open');
+        };
+        item.appendChild(titleDiv);
+        const topicList = document.createElement('div');
+        topicList.className = 'topic-list';
+        story.topics.forEach(t => {
+            const link = document.createElement('a');
+            link.className = 'topic-link';
+            link.textContent = t.title;
+            const tagLabel = document.createElement('span');
+            tagLabel.className = 'tag-label';
+            tagLabel.textContent = t.tag;
+            link.appendChild(tagLabel);
+            link.onclick = (e) => {
+                e.preventDefault();
+                const target = document.getElementById(t.id);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                if (window.innerWidth <= 768) {
+                    document.getElementById('sidebar').style.display = 'none';
+                }
+            };
+            topicList.appendChild(link);
+        });
+        item.appendChild(topicList);
+        list.appendChild(item);
+    });
+    const first = list.querySelector('.topic-list');
+    if (first) first.classList.add('open');
+}
+
+function attachCardEvents() {
+    document.querySelectorAll('.fav-btn').forEach(btn => {
+        btn.onclick = function() {
+            const id = this.dataset.id;
+            favorites[id] = !favorites[id];
+            localStorage.setItem('ielts_favorites', JSON.stringify(favorites));
+            render();
+        };
+    });
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.onclick = function() {
+            const text = decodeURIComponent(this.dataset.answer);
+            navigator.clipboard.writeText(text).then(() => {
+                const orig = this.textContent;
+                this.textContent = '✅';
+                setTimeout(() => this.textContent = orig, 1500);
+            }).catch(() => alert('复制失败，请手动复制'));
+        };
+    });
+}
+
+// ========== 搜索 & 筛选 ==========
+document.getElementById('searchBox').addEventListener('input', function() {
+    searchQuery = this.value;
+    render();
+});
+document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.onclick = function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        currentFilter = this.dataset.filter;
+        render();
+    };
+});
+
+// ========== 主题切换 ==========
+function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    document.getElementById('themeToggle').textContent = t === 'dark' ? '☀️' : '🌙';
+    localStorage.setItem('ielts_theme', t);
+}
+document.getElementById('themeToggle').onclick = function() {
+    const newTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(newTheme);
+};
+applyTheme(theme);
+
+// ========== 翻译切换 ==========
+function applyTranslation(show) {
+    showTranslation = show;
+    localStorage.setItem('ielts_translation', show ? 'true' : 'false');
+    document.getElementById('transToggle').textContent = show ? '🌐 中文' : '🌐 英文';
+    document.getElementById('transToggle').classList.toggle('active', show);
+    render();
+}
+document.getElementById('transToggle').onclick = function() {
+    applyTranslation(!showTranslation);
+};
+applyTranslation(showTranslation);
+
+// ========== 侧边栏切换 ==========
+document.getElementById('toggleSidebar').onclick = function() {
+    const sidebar = document.getElementById('sidebar');
+    sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none';
+};
+
+// ========== 滚动顶部 ==========
+const scrollBtn = document.getElementById('scrollTopBtn');
+document.getElementById('mainContent').addEventListener('scroll', function() {
+    if (this.scrollTop > 300) {
+        scrollBtn.classList.add('show');
+    } else {
+        scrollBtn.classList.remove('show');
+    }
+    localStorage.setItem('ielts_scroll', this.scrollTop);
+});
+scrollBtn.onclick = function() {
+    document.getElementById('mainContent').scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+// ========== 导出功能（基于数据） ==========
+function exportWord(storyId) {
+    let exportHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+    <head><meta charset="utf-8"><title>雅思口语串题宝典</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; padding: 30px; max-width: 1100px; margin:0 auto; }
+        .story-group { margin-bottom: 30px; border:1px solid #ccc; padding:16px 20px; background:#fafcff; border-radius:8px; }
+        .story-title-main { font-size: 24px; font-weight: 700; border-left: 6px solid #4a8bf5; padding-left: 16px; margin-bottom: 20px; }
+        .card { border-left: 4px solid #4a8bf5; padding: 12px 18px; margin-bottom: 14px; background: #fff; border-radius:6px; }
+        .card-header { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; margin-bottom:6px; }
+        .topic-name { font-size: 18px; font-weight: 700; }
+        .tag { font-size: 12px; background: #e3edfd; padding: 0 12px; border-radius: 30px; display:inline-block; }
+        .answer { font-size: 15px; line-height: 1.7; }
+        .translation { display: block; background: #f0f8ff; padding: 8px 12px; border-radius: 6px; margin-top: 8px; }
+        .reuse { font-size: 13px; border-top: 1px dashed #ccc; padding-top: 8px; margin-top: 8px; }
+        .reuse span { background: #f0f5fe; padding: 2px 8px; border-radius: 16px; margin: 0 3px 3px 0; display: inline-block; }
+        .highlight-phrase { background: #fff3cd; padding: 0 4px; border-radius: 4px; }
+    </style>
+    </head><body>`;
+    storiesData.forEach(story => {
+        if (storyId !== 'all' && story.id !== storyId) return;
+        exportHtml += `<div class="story-group"><div class="story-title-main">${story.title}</div>`;
+        story.topics.forEach(t => {
+            exportHtml += `
+                <div class="card">
+                    <div class="card-header">
+                        <span class="topic-name">${t.title}</span>
+                        <span class="tag">${t.tag}</span>
+                    </div>
+                    <div class="answer">${t.answer}</div>
+                    ${t.translation ? `<div class="translation"><span class="label">🇨🇳 中文翻译：</span>${t.translation}</div>` : ''}
+                    ${t.reuse ? `<div class="reuse"><strong>♻️ 复用</strong> ${t.reuse.map(r => `<span>${r}</span>`).join(' ')}</div>` : ''}
+                </div>
+            `;
+        });
+        exportHtml += `</div>`;
+    });
+    exportHtml += `</body></html>`;
+    const blob = new Blob([exportHtml], { type: 'application/msword;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = storyId === 'all' ? '雅思口语串题宝典_全部.doc' : `雅思口语_${storyId}.doc`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(link.href);
+}
+
+document.getElementById('exportAllWord').onclick = function() {
+    exportWord('all');
+};
+document.getElementById('exportCurrentStoryWord').onclick = function() {
+    const visible = document.querySelector('.story-group');
+    if (visible) {
+        exportWord(visible.id);
+    } else {
+        alert('没有可见的故事');
+    }
+};
+
+document.getElementById('exportPDF').onclick = function() {
+    window.print();
+};
+
+// ========== 初始化 ==========
+render();
+</script>
+</body>
+</html>
